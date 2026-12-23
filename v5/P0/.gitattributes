@@ -1,0 +1,2 @@
+samples/* -text
+output/playwright/*.png binary

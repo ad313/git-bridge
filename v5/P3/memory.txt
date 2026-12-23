@@ -1,0 +1,26 @@
+=== RUN   TestAlignmentAndMemory
+    alignment_test.go:42: rows 10000 incremental allocated bytes 4080456 elapsed 1.0750739s
+    alignment_test.go:51: cancel after 10ms, total 14.323ms
+    alignment_test.go:42: rows 50000 incremental allocated bytes 20826248 elapsed 1.3433743s
+    alignment_test.go:51: cancel after 10ms, total 20.3004ms
+--- PASS: TestAlignmentAndMemory (4.44s)
+PASS
+ok  	gitbridge/p3/internal/core	5.191s
+File: core.test.exe
+Type: alloc_space
+Time: 2026-12-23 14:43:57 CST
+Showing nodes accounting for 30684.25kB, 100% of 30684.25kB total
+Showing top 12 nodes out of 39
+      flat  flat%   sum%        cum   cum%
+18894.79kB 61.58% 61.58% 18894.79kB 61.58%  gitbridge/p3/internal/core.repository.compare.func1
+ 2849.23kB  9.29% 70.86%  2849.23kB  9.29%  bytes.growSlice
+ 2596.83kB  8.46% 79.33%  2596.83kB  8.46%  strings.genSplit
+ 1465.54kB  4.78% 84.10% 25266.99kB 82.35%  gitbridge/p3/internal/core.TestAlignmentAndMemory
+    1026kB  3.34% 87.45%     1026kB  3.34%  runtime.allocm
+ 1024.01kB  3.34% 90.78%  3873.24kB 12.62%  os.genericWriteTo
+  732.77kB  2.39% 93.17%   732.77kB  2.39%  strings.(*Builder).grow
+  553.04kB  1.80% 94.97%   553.04kB  1.80%  bytes.(*Buffer).String (inline)
+  518.02kB  1.69% 96.66%   518.02kB  1.69%  regexp/syntax.(*compiler).inst
+  512.01kB  1.67% 98.33% 23068.68kB 75.18%  gitbridge/p3/internal/core.repository.compare
+  512.01kB  1.67%   100%   512.01kB  1.67%  os/exec.findExecutable
+         0     0%   100%  2849.23kB  9.29%  bytes.(*Buffer).ReadFrom

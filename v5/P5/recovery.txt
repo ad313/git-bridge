@@ -1,0 +1,7 @@
+=== RUN   TestP5Crash
+    recovery_test.go:49: 注入 SQLite 写入失败，进度与回执保持原值，快照目录无残留
+    recovery_test.go:68: inspect exit 51 snapshots and receipts 0 工作目录仍空
+    recovery_test.go:68: accept exit 52 snapshots and receipts 1 工作目录仍空
+--- PASS: TestP5Crash (22.56s)
+PASS
+ok  	gitbridge/p5/internal/core	22.962s

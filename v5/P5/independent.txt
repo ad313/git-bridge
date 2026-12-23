@@ -1,0 +1,30 @@
+=== RUN   TestControlOrder
+    control_test.go:39: out-of-order and replay retained newer shared tip
+    control_test.go:55: lost common history requests next page, full requires explicit consent
+    control_test.go:64: unmatched signed receipt rejected without mutation
+--- PASS: TestControlOrder (22.52s)
+=== RUN   TestIndependent
+    multi_test.go:78: 整包拒绝 ../escape
+    multi_test.go:78: 整包拒绝 manifest.json
+    multi_test.go:78: 整包拒绝 过期授权
+    multi_test.go:78: 整包拒绝 其他配对
+    multi_test.go:96: 可用空间检查拒绝超出容量的预算
+    multi_test.go:109: 第一项目缺基准 4b237c03318a75f732cb65b4f44cd2a158801686 第二项目已固定 18e2aa6f663217bad1996e60468f7d7296fe00e5 包字节 2310
+    multi_test.go:131: 初始化后重开，空仓库身份已复核，等待用户重新确认
+    multi_test.go:134: 写前中断重开，第二项目首次检出 18e2aa6f663217bad1996e60468f7d7296fe00e5
+    multi_test.go:147: 全量补包成功 9dacc442ecbc446c683144ffbb6cdeeb29b52eae
+--- PASS: TestIndependent (65.60s)
+=== RUN   TestArtifacts
+    samples_test.go:62: full 35288 B 13 objects 0 messages DB4D3ECE81E06E8FF93FBF030EA3D889BB9DF76AA9331A2EE2309958ABEA58B5
+    samples_test.go:62: delta 2113 B 6 objects 0 messages 6AEAC4D918A14B82F2ED8DE4DB17A402293F00AAEEF6149647C4BBFED03EFC96
+    samples_test.go:62: catalog 1461 B 0 objects 2 messages B3747224ABD3DE1A9AD136740C232AAEC5C55BF661AD85BF3708167951686607
+    samples_test.go:62: received 1306 B 0 objects 2 messages 98E9C01EBCA3E3AFC4930CD464F744D7EDB343B17A29F7286FB07BD3B5897487
+--- PASS: TestArtifacts (12.71s)
+=== RUN   TestWireP0
+    wire_test.go:21: 4 D L 1441 1 0
+    wire_test.go:21: 5 L D 1643 1 1
+    wire_test.go:21: 6 D L 862 0 2
+    wire_test.go:21: 7 D L 1535 1 0
+--- PASS: TestWireP0 (0.00s)
+PASS
+ok  	gitbridge/p5/internal/core	101.469s

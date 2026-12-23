@@ -1,0 +1,42 @@
+=== RUN   TestViewer
+    viewer_test.go:190: load 10000 1 849.1939ms Go allocated bytes 8608960
+    viewer_test.go:190: load 10000 1 794.0758ms Go allocated bytes 8607280
+    viewer_test.go:190: load 10000 1 776.6995ms Go allocated bytes 8600368
+    viewer_test.go:199: load cancel after 10ms, total 12.1599ms Git 查询已取消或超时
+    viewer_test.go:190: files 1 1000 500.3242ms Go allocated bytes 1780200
+    viewer_test.go:190: files 1 1000 476.4933ms Go allocated bytes 1785976
+    viewer_test.go:190: files 1 1000 506.0264ms Go allocated bytes 1770344
+    viewer_test.go:199: files cancel after 10ms, total 15.6054ms Git 查询已取消或超时
+    viewer_test.go:222: Go heap peak sampled 100ms bytes 5512688
+    viewer_test.go:125: multi map[develop:3 edge:4]
+    viewer_test.go:126: T15 671096bfdc21430377d7e1eb498be40e55d19fb3 2ccded33c04514909d2cca83e650b60c214aed59 3aec87df8b4e5cf34ab79a31d5b714b49e3bfe6f f44eab58c7377301b82174eba59dd2a56226f7be 12 6 4
+    viewer_test.go:143: 50k first 4.0014706s
+    viewer_test.go:150: T16/T17 map[a&b:新增 back.txt:模式变化 bad.bin:新增 big:新增 case.txt:新增 invalid:新增 long.txt:修改 renamed:新增 side:新增 src/price.ts:删除]
+    viewer_test.go:152: workspace first ms 8170.9773000000005
+        A-D first ms 11605.4979
+        T15 summary ok
+        导入预览 A-D ok
+        导出预览 A-D ok
+        导入详情 A-D ok
+        导出详情 A-D ok
+        long switch ms 4036
+        scroll { frames: 603, p95: 18.200000002980232, over33: 0 }
+        load first ms 6668.141399999993 rendered files 1
+        files first ms 6550.2093999999925 rendered files 36
+        1000 last file ms 1968.5320000000065
+        T17 return ok
+    viewer_test.go:222: Go heap peak sampled 100ms bytes 15160584
+--- PASS: TestViewer (225.34s)
+=== RUN   TestStress
+    viewer_test.go:190: load 10000 1 977.8363ms Go allocated bytes 8601120
+    viewer_test.go:190: load 10000 1 953.2096ms Go allocated bytes 8599952
+    viewer_test.go:190: load 10000 1 830.4876ms Go allocated bytes 8599952
+    viewer_test.go:199: load cancel after 10ms, total 13.5883ms Git 查询已取消或超时
+    viewer_test.go:190: files 1 1000 565.7314ms Go allocated bytes 1777344
+    viewer_test.go:190: files 1 1000 576.9242ms Go allocated bytes 1778504
+    viewer_test.go:190: files 1 1000 599.2225ms Go allocated bytes 1769128
+    viewer_test.go:199: files cancel after 10ms, total 37.3385ms Git 查询已取消或超时
+    viewer_test.go:222: Go heap peak sampled 100ms bytes 5788144
+--- PASS: TestStress (6.90s)
+PASS
+ok  	gitbridge/p3/internal/core	232.611s

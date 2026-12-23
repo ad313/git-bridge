@@ -1,0 +1,1 @@
+PASS GitBridge V5 · P1 · 工作区 / embedded UI + binding / host has no TCP listener

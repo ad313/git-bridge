@@ -1,0 +1,58 @@
+{
+  "Manifest": {
+    "Package": "242e9c5c-98db-4d3b-a935-1f16a416da7a",
+    "Pair": "fdfdf0ac-5040-4581-a101-d976a8cc0260",
+    "From": "L",
+    "To": "D",
+    "Generation": 1,
+    "Sequence": 1,
+    "Created": "2026-12-23T07:05:54.6487647Z",
+    "Items": [],
+    "Messages": [
+      {
+        "Kind": "have",
+        "Project": "08ea78ac-3461-4c1d-ae0c-539f309f19e5",
+        "Branch": "develop",
+        "Oids": [
+          "616a912a356fcb503f9092b5b8ae5409733d65db",
+          "66068a0b5ab4dbfbae8f44a5944c0e94b76d3899"
+        ],
+        "Package": "00000000-0000-0000-0000-000000000000",
+        "Item": "00000000-0000-0000-0000-000000000000",
+        "Page": 0,
+        "Epoch": 1,
+        "Version": 1,
+        "Anchor": "616a912a356fcb503f9092b5b8ae5409733d65db"
+      },
+      {
+        "Kind": "have",
+        "Project": "08ea78ac-3461-4c1d-ae0c-539f309f19e5",
+        "Branch": "review",
+        "Oids": [
+          "616a912a356fcb503f9092b5b8ae5409733d65db",
+          "66068a0b5ab4dbfbae8f44a5944c0e94b76d3899"
+        ],
+        "Package": "00000000-0000-0000-0000-000000000000",
+        "Item": "00000000-0000-0000-0000-000000000000",
+        "Page": 0,
+        "Epoch": 1,
+        "Version": 1,
+        "Anchor": "616a912a356fcb503f9092b5b8ae5409733d65db"
+      }
+    ],
+    "Schema": 1,
+    "Format": "sha1"
+  },
+  "Project": "08ea78ac-3461-4c1d-ae0c-539f309f19e5",
+  "Name": "",
+  "Digest": "B3747224ABD3DE1A9AD136740C232AAEC5C55BF661AD85BF3708167951686607",
+  "Path": "catalog.gbx",
+  "Transferred": "",
+  "Size": 1461,
+  "Estimate": 0,
+  "Full": false,
+  "Ranges": null,
+  "Replies": {},
+  "Objects": null,
+  "Reasons": null
+}

@@ -1,0 +1,10 @@
+=== RUN   TestV4Interop
+    interop_test.go:87: V4 Accept full received 1624
+    interop_test.go:97: V4 Accept incremental received 1819
+    interop_test.go:105: V4拒绝损坏包 Unhandled exception. System.IO.InvalidDataException: Signature
+    interop_test.go:110: PASS V5 D → V4 L 原版 Session.cs 导入邀请/授权，V4 → V5 应答完整指纹通过；同 GUID 的 V4 CNG 密钥不在 V5 命名空间
+    interop_test.go:129: V4 live → V5 [{review 4a0636f7f9cc359136c273a267a6fab3d118a596 <nil>  }]
+    interop_test.go:133: PASS V4 D → V5 L 原版 Session.cs 邀请及带回交映射的项目授权，V5 → V4 应答通过，V5 空目录绑定通过
+--- PASS: TestV4Interop (69.13s)
+PASS
+ok  	gitbridge/p4/internal/core	69.537s

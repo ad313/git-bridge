@@ -1,0 +1,27 @@
+=== RUN   TestViewer
+    viewer_test.go:194: load 10000 1 772.0402ms Go allocated bytes 8613176
+    viewer_test.go:194: load 10000 1 779.7197ms Go allocated bytes 8601792
+    viewer_test.go:194: load 10000 1 796.9949ms Go allocated bytes 8600256
+    viewer_test.go:203: load cancel after 10ms, total 13.1924ms Git 查询已取消或超时
+    viewer_test.go:194: files 1 1000 500.2135ms Go allocated bytes 1779312
+    viewer_test.go:194: files 1 1000 493.6081ms Go allocated bytes 1778728
+    viewer_test.go:194: files 1 1000 612.716ms Go allocated bytes 1778608
+    viewer_test.go:203: files cancel after 10ms, total 16.5951ms Git 查询已取消或超时
+    viewer_test.go:226: Go heap peak sampled 100ms bytes 5300784
+    viewer_test.go:83: workspace first ms 6118.338
+        edge range first ms 4273.713299999999
+        long switch ms 3484.3752999999997
+        rapid switch ok
+        viewport [ 1280, 720, 1 ] 1280 720
+        viewport [ 853, 480, 1.5 ] 1280 720
+        viewport [ 1920, 1080, 1 ] 1920 1080
+        viewport [ 1280, 720, 1.5 ] 1920 1080
+        scroll { gaps: 0, frames: 601, p95: 19.300000000745058, over33: 1 }
+        load first ms 4566.025499999996 rendered files 1
+        files first ms 3213.9545 rendered files 36
+        1000 last file ms 2504.5823999999993
+        T17 return ok
+    viewer_test.go:226: Go heap peak sampled 100ms bytes 16086776
+--- PASS: TestViewer (72.07s)
+PASS
+ok  	gitbridge/p3/internal/core	72.523s

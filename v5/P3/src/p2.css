@@ -1,0 +1,26 @@
+.role { display:flex; gap:.45rem; align-items:center; white-space:nowrap; color:white; }
+.management { overflow:auto; }
+.management h3 { margin-top:1.3rem; }
+.fingerprints { display:grid; grid-template-columns:auto 1fr; gap:.75rem 1rem; margin:0 0 .8rem; }
+.fingerprints dd, .fingerprints dt { margin:0; }
+.fingerprints code, .wrap, .settings code { overflow-wrap:anywhere; }
+.settings { min-width:min(580px, 90vw); max-width:min(850px, 94vw); max-height:90vh; overflow:auto; }
+.settings .fields { display:grid; gap:.65rem; margin:1rem 0; }
+.settings label { display:grid; gap:.25rem; }
+.settings label input { width:100%; box-sizing:border-box; }
+.settings .bar { flex-wrap:wrap; }
+.settings .item[role=alert], .workspace-error { color:#a52e24; }
+.scope-path { overflow-wrap:anywhere; }
+.commit-detail { overflow:auto; min-width:0; }
+.commit-detail p { overflow-wrap:anywhere; margin:.55rem 0; }
+.commit-detail pre { white-space:pre-wrap; overflow-wrap:anywhere; font:inherit; }
+.changed-list { overflow:auto; min-width:0; padding:.7rem; }
+.changed-list .item { display:grid; grid-template-columns:2em minmax(0,1fr) auto; gap:.5rem; margin:.25rem 0; padding:.45rem; }
+.changed-list code { overflow-wrap:anywhere; }
+.page-actions { padding:.6rem 1rem; }
+.event { flex-wrap:wrap; margin-bottom:.45rem; }
+.search input { min-width:10rem; max-width:40%; }
+#work > .history .row > code { overflow:hidden; text-overflow:ellipsis; }
+.workspace-error { padding:.75rem 1rem; }
+@media(max-width:1000px){ .role { display:none; } .fingerprints{grid-template-columns:1fr;} }
+

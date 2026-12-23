@@ -1,0 +1,56 @@
+{
+  "Manifest": {
+    "Package": "91165baf-c55a-42fe-b06b-b274f93b83e5",
+    "Pair": "fdfdf0ac-5040-4581-a101-d976a8cc0260",
+    "From": "L",
+    "To": "D",
+    "Generation": 1,
+    "Sequence": 2,
+    "Created": "2026-12-23T07:06:15.038455Z",
+    "Items": [],
+    "Messages": [
+      {
+        "Kind": "received",
+        "Project": "08ea78ac-3461-4c1d-ae0c-539f309f19e5",
+        "Branch": "develop",
+        "Oids": [
+          "f324449874e3a7aa8ef074c38b499f829d7fe843"
+        ],
+        "Package": "a8aab795-f15a-487a-a2f8-0a07d66e82f4",
+        "Item": "e9ad137c-92cd-4872-971e-3726016d2b2c",
+        "Page": 0,
+        "Epoch": 1,
+        "Version": 1,
+        "Anchor": null
+      },
+      {
+        "Kind": "received",
+        "Project": "08ea78ac-3461-4c1d-ae0c-539f309f19e5",
+        "Branch": "review",
+        "Oids": [
+          "264181539085159cb3fccb02ae0928b5c7b07655"
+        ],
+        "Package": "a8aab795-f15a-487a-a2f8-0a07d66e82f4",
+        "Item": "e9ad137c-92cd-4872-971e-3726016d2b2c",
+        "Page": 0,
+        "Epoch": 1,
+        "Version": 1,
+        "Anchor": null
+      }
+    ],
+    "Schema": 1,
+    "Format": "sha1"
+  },
+  "Project": "08ea78ac-3461-4c1d-ae0c-539f309f19e5",
+  "Name": "",
+  "Digest": "98E9C01EBCA3E3AFC4930CD464F744D7EDB343B17A29F7286FB07BD3B5897487",
+  "Path": "received.gbx",
+  "Transferred": "",
+  "Size": 1306,
+  "Estimate": 0,
+  "Full": false,
+  "Ranges": null,
+  "Replies": {},
+  "Objects": null,
+  "Reasons": null
+}

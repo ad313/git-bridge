@@ -1,0 +1,248 @@
+{
+  "Manifest": {
+    "Package": "90868db8-dbd7-4946-8e4d-89905c744317",
+    "Pair": "fdfdf0ac-5040-4581-a101-d976a8cc0260",
+    "From": "D",
+    "To": "L",
+    "Generation": 1,
+    "Sequence": 1,
+    "Created": "2026-12-23T07:05:39.1534172Z",
+    "Items": [
+      {
+        "Id": "91d0f5d3-a177-419e-a6f8-12e7ad889996",
+        "Project": "08ea78ac-3461-4c1d-ae0c-539f309f19e5",
+        "Revision": 1,
+        "Heads": [
+          {
+            "Branch": "develop",
+            "Tip": "f324449874e3a7aa8ef074c38b499f829d7fe843",
+            "Expected": null
+          },
+          {
+            "Branch": "review",
+            "Tip": "264181539085159cb3fccb02ae0928b5c7b07655",
+            "Expected": null
+          }
+        ],
+        "Requires": [],
+        "Size": 33970,
+        "Hash": "25BE4E3228AD8BC5672810D9C9150A9C5EB825D0A3B3499F9BAB50C14689B97A"
+      }
+    ],
+    "Messages": [],
+    "Schema": 1,
+    "Format": "sha1"
+  },
+  "Project": "08ea78ac-3461-4c1d-ae0c-539f309f19e5",
+  "Name": "Pricing",
+  "Digest": "DB4D3ECE81E06E8FF93FBF030EA3D889BB9DF76AA9331A2EE2309958ABEA58B5",
+  "Path": "full.gbx",
+  "Transferred": "",
+  "Size": 35288,
+  "Estimate": 33970,
+  "Full": true,
+  "Ranges": [
+    {
+      "Base": "empty",
+      "Tip": "f324449874e3a7aa8ef074c38b499f829d7fe843",
+      "Changes": 4,
+      "Net": 3,
+      "Files": [
+        {
+          "Project": "08ea78ac-3461-4c1d-ae0c-539f309f19e5",
+          "Branch": "develop",
+          "Path": ".gitignore",
+          "Status": "新增",
+          "Tip": "f324449874e3a7aa8ef074c38b499f829d7fe843",
+          "Count": 1,
+          "Left": {
+            "Mode": "",
+            "ID": "",
+            "Size": 0
+          },
+          "Right": {
+            "Mode": "100644",
+            "ID": "4b6a1c9b86c664e89cf8643cbf8311f54367e778",
+            "Size": -1
+          }
+        },
+        {
+          "Project": "08ea78ac-3461-4c1d-ae0c-539f309f19e5",
+          "Branch": "develop",
+          "Path": "data.bin",
+          "Status": "新增",
+          "Tip": "f324449874e3a7aa8ef074c38b499f829d7fe843",
+          "Count": 1,
+          "Left": {
+            "Mode": "",
+            "ID": "",
+            "Size": 0
+          },
+          "Right": {
+            "Mode": "100644",
+            "ID": "7410e2a92582984826ae5ef6c170eb0951e14efa",
+            "Size": -1
+          }
+        },
+        {
+          "Project": "08ea78ac-3461-4c1d-ae0c-539f309f19e5",
+          "Branch": "develop",
+          "Path": "首页.txt",
+          "Status": "新增",
+          "Tip": "f324449874e3a7aa8ef074c38b499f829d7fe843",
+          "Count": 2,
+          "Left": {
+            "Mode": "",
+            "ID": "",
+            "Size": 0
+          },
+          "Right": {
+            "Mode": "100644",
+            "ID": "ce57f645631949ca9e6bf328b5796c9263cc7a2a",
+            "Size": -1
+          }
+        }
+      ],
+      "Commits": [
+        {
+          "ID": "f324449874e3a7aa8ef074c38b499f829d7fe843",
+          "Parents": "616a912a356fcb503f9092b5b8ae5409733d65db",
+          "Title": "修改首页 · develop",
+          "Branch": "develop",
+          "Author": "测试作者 Pricing",
+          "Date": "2026-12-23T15:04:59+08:00",
+          "Files": 1
+        },
+        {
+          "ID": "616a912a356fcb503f9092b5b8ae5409733d65db",
+          "Parents": "66068a0b5ab4dbfbae8f44a5944c0e94b76d3899",
+          "Title": "A · 共同版本",
+          "Branch": "develop",
+          "Author": "测试作者 Pricing",
+          "Date": "2026-12-23T15:04:57+08:00",
+          "Files": 1
+        },
+        {
+          "ID": "66068a0b5ab4dbfbae8f44a5944c0e94b76d3899",
+          "Parents": "",
+          "Title": "Pricing 根提交",
+          "Branch": "develop",
+          "Author": "测试作者 Pricing",
+          "Date": "2026-12-23T15:04:53+08:00",
+          "Files": 2
+        }
+      ]
+    },
+    {
+      "Base": "empty",
+      "Tip": "264181539085159cb3fccb02ae0928b5c7b07655",
+      "Changes": 4,
+      "Net": 3,
+      "Files": [
+        {
+          "Project": "08ea78ac-3461-4c1d-ae0c-539f309f19e5",
+          "Branch": "review",
+          "Path": ".gitignore",
+          "Status": "新增",
+          "Tip": "264181539085159cb3fccb02ae0928b5c7b07655",
+          "Count": 1,
+          "Left": {
+            "Mode": "",
+            "ID": "",
+            "Size": 0
+          },
+          "Right": {
+            "Mode": "100644",
+            "ID": "4b6a1c9b86c664e89cf8643cbf8311f54367e778",
+            "Size": -1
+          }
+        },
+        {
+          "Project": "08ea78ac-3461-4c1d-ae0c-539f309f19e5",
+          "Branch": "review",
+          "Path": "data.bin",
+          "Status": "新增",
+          "Tip": "264181539085159cb3fccb02ae0928b5c7b07655",
+          "Count": 1,
+          "Left": {
+            "Mode": "",
+            "ID": "",
+            "Size": 0
+          },
+          "Right": {
+            "Mode": "100644",
+            "ID": "7410e2a92582984826ae5ef6c170eb0951e14efa",
+            "Size": -1
+          }
+        },
+        {
+          "Project": "08ea78ac-3461-4c1d-ae0c-539f309f19e5",
+          "Branch": "review",
+          "Path": "首页.txt",
+          "Status": "新增",
+          "Tip": "264181539085159cb3fccb02ae0928b5c7b07655",
+          "Count": 2,
+          "Left": {
+            "Mode": "",
+            "ID": "",
+            "Size": 0
+          },
+          "Right": {
+            "Mode": "100644",
+            "ID": "f72523ddb65ec71766c4d7fdbc38f95b96f66894",
+            "Size": -1
+          }
+        }
+      ],
+      "Commits": [
+        {
+          "ID": "264181539085159cb3fccb02ae0928b5c7b07655",
+          "Parents": "616a912a356fcb503f9092b5b8ae5409733d65db",
+          "Title": "修改首页 · review",
+          "Branch": "review",
+          "Author": "测试作者 Pricing",
+          "Date": "2026-12-23T15:05:02+08:00",
+          "Files": 1
+        },
+        {
+          "ID": "616a912a356fcb503f9092b5b8ae5409733d65db",
+          "Parents": "66068a0b5ab4dbfbae8f44a5944c0e94b76d3899",
+          "Title": "A · 共同版本",
+          "Branch": "review",
+          "Author": "测试作者 Pricing",
+          "Date": "2026-12-23T15:04:57+08:00",
+          "Files": 1
+        },
+        {
+          "ID": "66068a0b5ab4dbfbae8f44a5944c0e94b76d3899",
+          "Parents": "",
+          "Title": "Pricing 根提交",
+          "Branch": "review",
+          "Author": "测试作者 Pricing",
+          "Date": "2026-12-23T15:04:53+08:00",
+          "Files": 2
+        }
+      ]
+    }
+  ],
+  "Replies": {},
+  "Objects": [
+    "264181539085159cb3fccb02ae0928b5c7b07655",
+    "f324449874e3a7aa8ef074c38b499f829d7fe843",
+    "616a912a356fcb503f9092b5b8ae5409733d65db",
+    "66068a0b5ab4dbfbae8f44a5944c0e94b76d3899",
+    "e28d13dcf2f2c03533088df765e772794fc378b7",
+    "4b6a1c9b86c664e89cf8643cbf8311f54367e778",
+    "7410e2a92582984826ae5ef6c170eb0951e14efa",
+    "f72523ddb65ec71766c4d7fdbc38f95b96f66894",
+    "db1f46293e90497b91b923e204962174485b92c9",
+    "ce57f645631949ca9e6bf328b5796c9263cc7a2a",
+    "eaa4548ae7f44a59320c50dcde40c241d8700f97",
+    "19a9055b39fc4d1d9ad7bdcad90968a36bc3e544",
+    "94b8d3f64cd8e17ed46433a844eeca10e8bbcb9f"
+  ],
+  "Reasons": [
+    "develop · 首次或未收到共同版本",
+    "review · 首次或未收到共同版本"
+  ]
+}

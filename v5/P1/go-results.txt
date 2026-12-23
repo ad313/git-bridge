@@ -1,0 +1,5 @@
+?   	gitbridge/p1	[no test files]
+=== RUN   TestRequests
+--- PASS: TestRequests (0.24s)
+PASS
+ok  	gitbridge/p1/internal/service	(cached)

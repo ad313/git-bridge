@@ -1,0 +1,16 @@
+=== RUN   TestViewer
+    viewer_test.go:99: PASS preview = outbox 32743e8b-e114-4970-9309-1a86c8845b7c 2633 B
+        PASS all path counts [
+          'back.txt · 2 次',
+          'empty.txt · 1 次',
+          'old.txt · 2 次',
+          'src/price.ts · 3 次',
+          'temp.txt · 2 次',
+          'tests/price.ts · 2 次'
+        ]
+        PASS UI branches, confirmations, range, cancellation, publication, transfer and retrieval
+    viewer_test.go:99: T15 A→D 0013707732000cc5f901ee9b5842070d1143342c 1f0b3763b7e53be7329dc044ace4a48499bd6a47 6 paths 2633 bytes
+    viewer_test.go:241: Go heap peak sampled 100ms bytes 9128264
+--- PASS: TestViewer (95.05s)
+PASS
+ok  	gitbridge/p4/internal/core	95.362s

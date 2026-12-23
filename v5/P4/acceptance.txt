@@ -1,0 +1,22 @@
+=== RUN   TestP4
+    export_test.go:83: T05 objects 10 10 union 13
+    export_test.go:61: 拒绝 请单独确认全量
+    export_test.go:61: 拒绝 请确认超预算
+    export_test.go:61: 拒绝 请单独确认全量
+    export_test.go:61: 拒绝 来源、规则、消息或草稿已变化，请重新预览
+    export_test.go:61: 拒绝 来源、规则、消息或草稿已变化，请重新预览
+    export_test.go:61: 拒绝 来源、规则、消息或草稿已变化，请重新预览
+    export_test.go:61: 拒绝 来源、规则、消息或草稿已变化，请重新预览
+    export_test.go:61: 拒绝 来源、规则、消息或草稿已变化，请重新预览
+    export_test.go:61: 拒绝 无法保存原件，请检查磁盘空间
+    export_test.go:116: T06/T19 cancel, tip, rule, digest, queue and SQLite capacity
+    export_test.go:61: 拒绝 请确认超预算
+    export_test.go:160: T06 signed receipt, re-read, zero output after confirmation
+    export_test.go:173: restart recovered file, immutable ranges, verified duplicate, independent statuses
+    export_test.go:200: full 35288 B 13 objects DB4D3ECE81E06E8FF93FBF030EA3D889BB9DF76AA9331A2EE2309958ABEA58B5
+    export_test.go:200: delta 2113 B 6 objects 6AEAC4D918A14B82F2ED8DE4DB17A402293F00AAEEF6149647C4BBFED03EFC96
+    export_test.go:200: catalog 1461 B 0 objects B3747224ABD3DE1A9AD136740C232AAEC5C55BF661AD85BF3708167951686607
+    export_test.go:200: received 1306 B 0 objects 98E9C01EBCA3E3AFC4930CD464F744D7EDB343B17A29F7286FB07BD3B5897487
+--- PASS: TestP4 (85.79s)
+PASS
+ok  	gitbridge/p4/internal/core	86.239s

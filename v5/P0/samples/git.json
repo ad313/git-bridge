@@ -1,0 +1,75 @@
+{
+  "ids": {
+    "A": "db63b4655928e621003d0fc6b8e529c2fe3e52c7",
+    "B": "6e6a26c55a087436fa85d11e9dd7d702274d224f",
+    "C": "69a9c8298189df5e7e86b6918abcf0894324abd4",
+    "D": "8d828c0dd575f2d9fd567466f677f8ecc6441fc7",
+    "E": "56b94691f813aa31545d9e37997190febde2b9b9",
+    "F": "db5be390807d29755301f891a0025202bba3d0a4"
+  },
+  "trees": {
+    "A": "3c066e4f8cd5b66db841c9c044167e3861d4e519",
+    "B": "14ec4d889ae97df12246568dc178ad1e6e74090c",
+    "C": "7c33a6d7797ace954f7e1ab838b594d90f3bede3",
+    "D": "86fcc04d6e714a0a68c7387adf921ca2e2fe694a",
+    "E": "4705297ec95f9c76bc15581f578cae0783e53387",
+    "F": "5a57b2461ced287f548fbdbde85e6a2076e786c7"
+  },
+  "changes": {
+    "A": [
+      "A\tback.txt",
+      "A\told.txt",
+      "A\tsrc/price.ts"
+    ],
+    "B": [
+      "M\tback.txt",
+      "M\told.txt",
+      "M\tsrc/price.ts",
+      "A\ttests/price.ts"
+    ],
+    "C": [
+      "M\tback.txt",
+      "D\told.txt",
+      "M\tsrc/price.ts",
+      "A\ttemp.txt",
+      "M\ttests/price.ts"
+    ],
+    "D": [
+      "A\tempty.txt",
+      "M\tsrc/price.ts",
+      "D\ttemp.txt"
+    ],
+    "E": [
+      "M\tsrc/price.ts"
+    ],
+    "F": [
+      "M\tsrc/price.ts"
+    ]
+  },
+  "paths": [
+    "src/price.ts",
+    "tests/price.ts",
+    "old.txt",
+    "back.txt",
+    "temp.txt",
+    "empty.txt"
+  ],
+  "counts": [
+    3,
+    2,
+    2,
+    2,
+    2,
+    1
+  ],
+  "net": [
+    "A\tempty.txt",
+    "D\told.txt",
+    "M\tsrc/price.ts",
+    "A\ttests/price.ts"
+  ],
+  "prerequisites": [
+    "56b94691f813aa31545d9e37997190febde2b9b9",
+    "69a9c8298189df5e7e86b6918abcf0894324abd4"
+  ]
+}

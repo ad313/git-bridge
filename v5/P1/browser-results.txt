@@ -1,0 +1,7 @@
+159.0.8154.113
+PASS untrusted commit, path and code as text / navigation guard / six splitters / multi-branch
+PASS 1440x900-100 navigation / conflict / 4 entries / focus / duplicate / resize / reload / race / cancel / error / corrupt state
+PASS 1280x720-150 navigation / conflict / 4 entries / focus / duplicate / resize / reload
+PASS 1280x720-100 navigation / conflict / 4 entries / focus / duplicate / resize / reload
+PASS 1920x1080-100 navigation / conflict / 4 entries / focus / duplicate / resize / reload
+PASS 1920x1080-150 navigation / conflict / 4 entries / focus / duplicate / resize / reload

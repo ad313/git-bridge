@@ -1,0 +1,29 @@
+=== RUN   TestP5
+    import_test.go:57: T07 取消预览状态不变，隔离目录已释放
+    import_test.go:31: 阻止 替换 文件或授权状态已变化，请重新预览
+    import_test.go:31: 阻止 损坏 交接包签名、方向、摘要或范围无效
+    import_test.go:31: 阻止 错设备 交接包签名、方向、摘要或范围无效
+    import_test.go:42: HEAD 0d77383c895d7f5a3ff63992cdd05e1e1a179c4d tree 94b8d3f64cd8e17ed46433a844eeca10e8bbcb9f
+    import_test.go:76: 重复包无副作用
+    import_test.go:31: 阻止 预览后变化 本地仓库已变化，请重新预览
+    import_test.go:106: 增量 0d77383c895d7f5a3ff63992cdd05e1e1a179c4d → fb8e54fd9d117f9a4f9d0096693431dd28a74e22 2288 B 3 commits
+    import_test.go:31: 阻止 取消快进 交接包签名、方向、摘要或范围无效
+    import_test.go:42: HEAD 0d77383c895d7f5a3ff63992cdd05e1e1a179c4d tree 94b8d3f64cd8e17ed46433a844eeca10e8bbcb9f
+    import_test.go:31: 阻止 脏索引 工作区或暂存区有变化，已阻止检出
+    import_test.go:31: 阻止 忽略碰撞 忽略文件、未跟踪文件、只读文件或目录碰撞：collision.txt
+    import_test.go:31: 阻止 未跟踪碰撞 工作区或暂存区有变化，已阻止检出
+    import_test.go:31: 阻止 分离 HEAD 分离 HEAD 或当前分支名不受支持，已阻止检出
+    import_test.go:31: 阻止 非当前分支 请先检出目标分支，不自动切换
+    import_test.go:31: 阻止 外部变化 工作区或暂存区有变化，已阻止检出
+    import_test.go:42: HEAD fb8e54fd9d117f9a4f9d0096693431dd28a74e22 tree 841bc645ceb4486049f4a76aaf597dbb2457ad09
+    import_test.go:137: 未见旧包被跳过 2
+    import_test.go:42: HEAD fb8e54fd9d117f9a4f9d0096693431dd28a74e22 tree 841bc645ceb4486049f4a76aaf597dbb2457ad09
+    import_test.go:146: 本地领先未后退 3a4db3ccff114ee5f082f8f089ad5e67e07b4e9d
+    import_test.go:31: 阻止 分叉 本地已领先、分叉或无共同历史，保留快照
+    import_test.go:164: 分叉仅保存快照，冲突 [首页.txt] map[首页.txt:双方修改 
+        本地 local
+        对端 remote]
+    import_test.go:31: 阻止 无共同历史 本地已领先、分叉或无共同历史，保留快照
+--- PASS: TestP5 (256.75s)
+PASS
+ok  	gitbridge/p5/internal/core	257.150s

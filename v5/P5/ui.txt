@@ -1,0 +1,8 @@
+=== RUN   TestP5
+    import_test.go:46: PASS first checkout
+    import_test.go:42: HEAD d0b9a98d7ffd72b30b0301096cf8241e5c22010b tree 94b8d3f64cd8e17ed46433a844eeca10e8bbcb9f
+    import_test.go:106: PASS preview / summary 3 paths / single / snapshot / cancel / retry / fast-forward / history
+    import_test.go:42: HEAD 267f028efa5dceb3e5077b57a9e350d2377139dc tree 841bc645ceb4486049f4a76aaf597dbb2457ad09
+--- PASS: TestP5 (128.67s)
+PASS
+ok  	gitbridge/p5/internal/core	129.153s

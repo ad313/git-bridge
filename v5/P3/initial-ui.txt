@@ -1,0 +1,15 @@
+=== RUN   TestViewer
+    viewer_test.go:107: T15 23e540bda35f73bbccd827e14dc96de64e4d1b31 8c89aa4f84883a373b7a809be3b9c14806a04603 0ad8537b1be28781ddb304e7e769cfd366a04427 116d6f02fbee7bc38a83708e77ee65158b0f5d80 12 6 4
+    viewer_test.go:124: 50k first 4.3737341s
+    viewer_test.go:131: T16/T17 map[a&b:新增 back.txt:模式变化 bad.bin:新增 big:新增 case.txt:新增 invalid:新增 long.txt:修改 renamed:新增 side:新增 src/price.ts:删除]
+    viewer_test.go:133: T15 summary ok
+        导入预览 A-D ok
+        导出预览 A-D ok
+        导入详情 A-D ok
+        导出详情 A-D ok
+        long switch ms 3450
+        scroll { frames: 603, p95: 17.800000000745058, over33: 0 }
+        T17 return ok
+--- PASS: TestViewer (163.22s)
+PASS
+ok  	gitbridge/p3/internal/core	163.618s

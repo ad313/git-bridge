@@ -1,0 +1,75 @@
+// node fixtures.cjs <new-output-directory>
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict')
+const out=path.resolve(process.argv[2])
+fs.mkdirSync(out)
+const lab=fs.mkdtempSync(path.join(os.tmpdir(),'gb-p0-'))
+const env=Object.fromEntries(Object.entries(process.env).filter(([k])=>!/^GIT_/i.test(k)))
+Object.assign(env,{GIT_CONFIG_GLOBAL:'NUL',GIT_CONFIG_NOSYSTEM:'1',GIT_ALLOW_PROTOCOL:'file',
+ GIT_AUTHOR_NAME:'Fixture',GIT_COMMITTER_NAME:'Fixture',GIT_AUTHOR_EMAIL:'test@example.invalid',GIT_COMMITTER_EMAIL:'test@example.invalid',
+ GIT_AUTHOR_DATE:'2025-01-01T00:00:00Z',GIT_COMMITTER_DATE:'2025-01-01T00:00:00Z'})
+const run=(cwd,cmd,...args)=>require('node:child_process').execFileSync(cmd,args,{cwd,env,encoding:'utf8',windowsHide:true}).trim()
+const git=(...args)=>run(lab,'git',...args)
+const repo=path.join(lab,'client'),g=(...args)=>run(repo,'git',...args)
+const write=(p,s)=>fs.writeFileSync(path.join(lab,p),s)
+const read=f=>fs.readFileSync(path.join(__dirname,'../../v4',f),'utf8')
+try{
+ git('init','-q','-b','develop','--object-format=sha1','client')
+ for(const d of ['src','tests'])fs.mkdirSync(path.join(repo,d))
+ const paths=['src/price.ts','tests/price.ts','old.txt','back.txt','temp.txt','empty.txt']
+ const ids={},trees={},changes={},counts=paths.map(()=>0)
+ function commit(k,row){
+   row.forEach((v,i)=>{const f=path.join(repo,paths[i]);if(v===null)fs.rmSync(f,{force:true});else fs.writeFileSync(f,v)})
+   g('add','-A');g('commit','-qm',k)
+   ids[k]=g('rev-parse','HEAD');trees[k]=g('rev-parse','HEAD^{tree}')
+   const files=g('ls-tree','-r','--name-only','HEAD').split('\n')
+   assert.deepEqual(files,paths.filter((_,i)=>row[i]!==null).sort())
+   files.forEach(f=>assert.equal(g('show','HEAD:'+f),row[paths.indexOf(f)]))
+   changes[k]=g('diff-tree','--root','--no-commit-id','-r','--no-renames','--name-status','HEAD').split('\n')
+   if('BCD'.includes(k))for(const entry of changes[k])counts[paths.indexOf(entry.split('\t')[1])]++
+ }
+ const A=['v1',null,'x','1',null,null],D=['v4','b',null,'1',null,'']
+ commit('A',A);commit('B',['v2','a','y','2',null,null]);commit('C',['v3','b',null,'1','t',null]);commit('D',D)
+ assert.deepEqual(counts,[3,2,2,2,2,1])
+ const net=g('diff','--no-renames','--name-status',ids.A,ids.D).split('\n')
+ assert.deepEqual(net,['A\tempty.txt','D\told.txt','M\tsrc/price.ts','A\ttests/price.ts'])
+ const range=(a,b)=>g('rev-list','--reverse',ids[a]+'..'+ids[b]).split('\n')
+ assert.deepEqual(range('A','D'),[ids.B,ids.C,ids.D])
+ g('switch','-qc','side',ids.B);commit('E',['other','a','y','2',null,null])
+ assert.equal(g('merge-base',ids.E,ids.D),ids.B)
+ assert.deepEqual(range('B','D'),[ids.C,ids.D])
+ assert.deepEqual(range('B','E'),[ids.E])
+ assert.equal(g('rev-list','--count','develop','side','^'+ids.A),'4')
+ // Non-comparable prerequisites require two independent tips.
+ g('switch','-qc','second');commit('F',['other2','a','y','2',null,null])
+ g('bundle','create','multi.bundle','develop','second','^'+ids.C,'^'+ids.E)
+ const prerequisites=fs.readFileSync(path.join(repo,'multi.bundle')).toString('latin1').split('\n\n')[0].split('\n').filter(x=>x.startsWith('-')).map(x=>x.slice(1,41))
+ assert.deepEqual(prerequisites.sort(),[ids.C,ids.E].sort())
+ g('bundle','verify','multi.bundle')
+ fs.copyFileSync(path.join(repo,'multi.bundle'),path.join(out,'multi.bundle'))
+ g('bundle','create',path.join(out,'full.bundle'),'develop','side','second')
+ assert.equal(g('rev-list','--count','develop'),'4')
+ g('branch','main',ids.A);g('branch','p5-sync',ids.A)
+ const root=path.join(lab,'P5-lab')
+ fs.mkdirSync(root);git('clone','-q','--bare','--no-local','client','P5-lab/upstream.git')
+ git('-C','P5-lab/upstream.git','remote','remove','origin')
+ fs.writeFileSync(path.join(out,'git.json'),JSON.stringify({ids,trees,changes,paths,counts,net,prerequisites},null,2))
+ for(const f of ['Wire','Objects','Exchange','Worktree','Activity','Delivery'])write(f+'.cs',read('src/'+f+'.cs'))
+ write('Fixture.csproj',read('src/Bridge.csproj').replace('<PropertyGroup>','<PropertyGroup><OutputType>Exe</OutputType>'))
+ // Keep Session's real card checks. Replace only persistent key acquisition.
+ const session=read('Desktop/Session.cs').replace(/var name="GitBridge\.V4\.P5\."[\s\S]*?local=new RSACng\(key\);/,'local=RSA.Create(2048);')
+ assert(!session.includes('CngKey'))
+ write('Session.cs',session)
+ let test=read('tests/P5/Program.cs').replaceAll('Git(', 'LabGit(').replace('string Copy(', 'int n=0; string Copy(')
+ .replace('File.Copy(src,dest);','File.Copy(src,dest); File.Copy(dest,Path.Combine(args[0],(++n)+Path.GetExtension(src)));')
+ .replace('using(var d=Open("D"))','using var d=Open("D");').replace('using(var l=Open("L"))','using var l=Open("L");')
+ .replace('using var desk=Open("D");','var desk=d;').replace('using var lap=Open("L");','var lap=l;')
+ .replace('x.Refresh(id,b);','Check(y.Accept(Copy(x.Publish(x.Prepare([])!,Limit,true),"L"))=="control"); x.Refresh(id,b);')
+ write('Program.cs',test)
+ const log=run(lab,'dotnet','run','--project','Fixture.csproj','--',out)
+ assert(log.includes('PASS '));console.log(log)
+ fs.writeFileSync(path.join(out,'run.txt'),log+'\n')
+}finally{
+ if(path.dirname(lab)===path.resolve(os.tmpdir())&&path.basename(lab).startsWith('gb-p0-'))fs.rmSync(lab,{recursive:true,force:true,maxRetries:4})
+ assert(!fs.existsSync(lab))
+}
+

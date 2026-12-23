@@ -1,0 +1,1 @@
+PASS production embedded bytes index.html, assets/index-BtPoL2tB.js, assets/index-C1dSiH0H.css / offline 4 pages / zero external requests / no demo controls

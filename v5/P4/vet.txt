@@ -1,0 +1,1 @@
+PASS go vet ./... (including control and sample tests)

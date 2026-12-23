@@ -1,0 +1,13 @@
+?   	gitbridge/p3	[no test files]
+=== RUN   TestP2Acceptance
+    core_test.go:153: PASS T01 双端错误指纹、错方向、正确应答、配对未授权读写拒绝；固定角色、独占和旧根保护
+    core_test.go:242: PASS T02 中文路径、既有与空目录、两项目、占用与重复绑定、相同 ID 改名、保留 52 个本地独有提交及远端配置；无关历史保留 HEAD/索引
+    core_test.go:258: Git 核对 alpha review 1044ab7e48bef68e88e5726bef0302e31161deaf 测试作者 alpha collision.txt
+    core_test.go:258: Git 核对 beta review 36817649a57b57e55641f8ffa8609d9d0575256c 测试作者 beta collision.txt
+    core_test.go:258: Git 核对 alpha review 1044ab7e48bef68e88e5726bef0302e31161deaf 测试作者 alpha collision.txt
+    core_test.go:290: PASS T03 两项目切换、完整 ID/作者/说明/文件统计、分页 50+3、四种搜索和过期详情范围；Git 取消和超时
+    core_test.go:347: PASS T08 的 P2 写前保护：未跟踪/忽略碰撞、脏索引、干净但索引变更、分离 HEAD、目标端点变化均拒绝；检出 59a2f2440c37ddef84a1c5a9bf20eef19302ee01 → 1044ab7e48bef68e88e5726bef0302e31161deaf
+    core_test.go:375: PASS 重开 CNG/SQLite、同一授权与绑定、操作记录不含路径、远端地址及密钥，临时密钥随测试清理
+--- PASS: TestP2Acceptance (178.86s)
+PASS
+ok  	gitbridge/p3/internal/core	179.405s

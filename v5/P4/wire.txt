@@ -1,0 +1,8 @@
+=== RUN   TestWireP0
+    wire_test.go:20: 4 D L 1441 1 0
+    wire_test.go:20: 5 L D 1643 1 1
+    wire_test.go:20: 6 D L 862 0 2
+    wire_test.go:20: 7 D L 1535 1 0
+--- PASS: TestWireP0 (0.05s)
+PASS
+ok  	gitbridge/p4/internal/core	0.367s

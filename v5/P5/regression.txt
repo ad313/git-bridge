@@ -1,0 +1,23 @@
+=== RUN   TestP4
+    export_test.go:83: T05 objects 10 10 union 13
+    export_test.go:61: 拒绝 请单独确认全量
+    export_test.go:61: 拒绝 请确认超预算
+    export_test.go:61: 拒绝 请单独确认全量
+    export_test.go:61: 拒绝 来源、规则、消息或草稿已变化，请重新预览
+    export_test.go:61: 拒绝 来源、规则、消息或草稿已变化，请重新预览
+    export_test.go:61: 拒绝 来源、规则、消息或草稿已变化，请重新预览
+    export_test.go:61: 拒绝 来源、规则、消息或草稿已变化，请重新预览
+    export_test.go:61: 拒绝 来源、规则、消息或草稿已变化，请重新预览
+    export_test.go:61: 拒绝 无法保存原件，请检查磁盘空间
+    export_test.go:116: T06/T19 cancel, tip, rule, digest, queue and SQLite capacity
+    export_test.go:127: signed mixed draft has one receipt and one bundle
+    export_test.go:61: 拒绝 请确认超预算
+    export_test.go:169: T06 signed receipt, re-read, zero output after confirmation
+    export_test.go:182: restart recovered file, immutable ranges, verified duplicate, independent statuses
+--- PASS: TestP4 (120.92s)
+=== RUN   TestInterrupted
+    export_test.go:263: trial exit 41 recovered 0
+    export_test.go:263: commit exit 42 recovered 1
+--- PASS: TestInterrupted (21.99s)
+PASS
+ok  	gitbridge/p5/internal/core	143.487s

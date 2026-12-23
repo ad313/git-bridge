@@ -1,0 +1,19 @@
+{
+  "name": "gitbridge-p2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vue-tsc --noEmit && vite build"
+  },
+  "dependencies": {
+    "vue": "3.5.22"
+  },
+  "devDependencies": {
+    "vite": "7.1.12",
+    "typescript": "5.9.3",
+    "@vitejs/plugin-vue": "6.0.1",
+    "vue-tsc": "3.1.1",
+    "playwright-core": "1.56.1",
+    "prettier": "3.6.2"
+  }
+}

@@ -1,0 +1,7 @@
+=== RUN   TestControlOrder
+    control_test.go:39: out-of-order and replay retained newer shared tip
+    control_test.go:55: lost common history requests next page, full requires explicit consent
+    control_test.go:64: unmatched signed receipt rejected without mutation
+--- PASS: TestControlOrder (14.92s)
+PASS
+ok  	gitbridge/p4/internal/core	15.435s

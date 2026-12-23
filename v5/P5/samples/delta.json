@@ -1,0 +1,132 @@
+{
+  "Manifest": {
+    "Package": "a8aab795-f15a-487a-a2f8-0a07d66e82f4",
+    "Pair": "fdfdf0ac-5040-4581-a101-d976a8cc0260",
+    "From": "D",
+    "To": "L",
+    "Generation": 1,
+    "Sequence": 2,
+    "Created": "2026-12-23T07:06:05.7294993Z",
+    "Items": [
+      {
+        "Id": "e9ad137c-92cd-4872-971e-3726016d2b2c",
+        "Project": "08ea78ac-3461-4c1d-ae0c-539f309f19e5",
+        "Revision": 1,
+        "Heads": [
+          {
+            "Branch": "develop",
+            "Tip": "f324449874e3a7aa8ef074c38b499f829d7fe843",
+            "Expected": "616a912a356fcb503f9092b5b8ae5409733d65db"
+          },
+          {
+            "Branch": "review",
+            "Tip": "264181539085159cb3fccb02ae0928b5c7b07655",
+            "Expected": "616a912a356fcb503f9092b5b8ae5409733d65db"
+          }
+        ],
+        "Requires": [
+          "616a912a356fcb503f9092b5b8ae5409733d65db"
+        ],
+        "Size": 679,
+        "Hash": "ABDF9153A62C486B3AC7C78717BB82F199794E6389B98F8157B112C22E132676"
+      }
+    ],
+    "Messages": [],
+    "Schema": 1,
+    "Format": "sha1"
+  },
+  "Project": "08ea78ac-3461-4c1d-ae0c-539f309f19e5",
+  "Name": "Pricing",
+  "Digest": "6AEAC4D918A14B82F2ED8DE4DB17A402293F00AAEEF6149647C4BBFED03EFC96",
+  "Path": "delta.gbx",
+  "Transferred": "",
+  "Size": 2113,
+  "Estimate": 679,
+  "Full": false,
+  "Ranges": [
+    {
+      "Base": "616a912a356fcb503f9092b5b8ae5409733d65db",
+      "Tip": "f324449874e3a7aa8ef074c38b499f829d7fe843",
+      "Changes": 1,
+      "Net": 1,
+      "Files": [
+        {
+          "Project": "08ea78ac-3461-4c1d-ae0c-539f309f19e5",
+          "Branch": "develop",
+          "Path": "首页.txt",
+          "Status": "修改",
+          "Tip": "f324449874e3a7aa8ef074c38b499f829d7fe843",
+          "Count": 1,
+          "Left": {
+            "Mode": "100644",
+            "ID": "19a9055b39fc4d1d9ad7bdcad90968a36bc3e544",
+            "Size": -1
+          },
+          "Right": {
+            "Mode": "100644",
+            "ID": "ce57f645631949ca9e6bf328b5796c9263cc7a2a",
+            "Size": -1
+          }
+        }
+      ],
+      "Commits": [
+        {
+          "ID": "f324449874e3a7aa8ef074c38b499f829d7fe843",
+          "Parents": "616a912a356fcb503f9092b5b8ae5409733d65db",
+          "Title": "修改首页 · develop",
+          "Branch": "develop",
+          "Author": "测试作者 Pricing",
+          "Date": "2026-12-23T15:04:59+08:00",
+          "Files": 1
+        }
+      ]
+    },
+    {
+      "Base": "616a912a356fcb503f9092b5b8ae5409733d65db",
+      "Tip": "264181539085159cb3fccb02ae0928b5c7b07655",
+      "Changes": 1,
+      "Net": 1,
+      "Files": [
+        {
+          "Project": "08ea78ac-3461-4c1d-ae0c-539f309f19e5",
+          "Branch": "review",
+          "Path": "首页.txt",
+          "Status": "修改",
+          "Tip": "264181539085159cb3fccb02ae0928b5c7b07655",
+          "Count": 1,
+          "Left": {
+            "Mode": "100644",
+            "ID": "19a9055b39fc4d1d9ad7bdcad90968a36bc3e544",
+            "Size": -1
+          },
+          "Right": {
+            "Mode": "100644",
+            "ID": "f72523ddb65ec71766c4d7fdbc38f95b96f66894",
+            "Size": -1
+          }
+        }
+      ],
+      "Commits": [
+        {
+          "ID": "264181539085159cb3fccb02ae0928b5c7b07655",
+          "Parents": "616a912a356fcb503f9092b5b8ae5409733d65db",
+          "Title": "修改首页 · review",
+          "Branch": "review",
+          "Author": "测试作者 Pricing",
+          "Date": "2026-12-23T15:05:02+08:00",
+          "Files": 1
+        }
+      ]
+    }
+  ],
+  "Replies": {},
+  "Objects": [
+    "264181539085159cb3fccb02ae0928b5c7b07655",
+    "f324449874e3a7aa8ef074c38b499f829d7fe843",
+    "e28d13dcf2f2c03533088df765e772794fc378b7",
+    "f72523ddb65ec71766c4d7fdbc38f95b96f66894",
+    "db1f46293e90497b91b923e204962174485b92c9",
+    "ce57f645631949ca9e6bf328b5796c9263cc7a2a"
+  ],
+  "Reasons": null
+}

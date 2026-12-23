@@ -1,0 +1,9 @@
+=== RUN   TestImportRange
+    range_test.go:103: 导入预览 A → D 42446702933988bd01d58474cd7dffe9b07f256f e5a3bf197be332be1d0a89f1a0fe4e3fdd5ef66e 3 commits / 12 changes / 6 paths / 4 net / empty OK / mine.txt excluded
+    range_test.go:104: B → C 73f26b944a04712dd189efb64b083a10119ec492 742daae5dd46223ccccb000683d82bf5c6b1b577 v2 → v3, return v1 → v4
+    range_test.go:103: 导入详情 A → D 42446702933988bd01d58474cd7dffe9b07f256f e5a3bf197be332be1d0a89f1a0fe4e3fdd5ef66e 3 commits / 12 changes / 6 paths / 4 net / empty OK / mine.txt excluded
+    range_test.go:104: B → C 73f26b944a04712dd189efb64b083a10119ec492 742daae5dd46223ccccb000683d82bf5c6b1b577 v2 → v3, return v1 → v4
+    range_test.go:119: 新控制包携带旧批次回执，基线保持 D
+--- PASS: TestImportRange (71.45s)
+PASS
+ok  	gitbridge/p5/internal/core	71.995s

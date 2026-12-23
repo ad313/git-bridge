@@ -1,0 +1,213 @@
+#paths .path > :not(code) {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+#paths .path code {
+  flex: 1;
+}
+#modal .compare .ends code {
+  margin: 6px 5px 6px 0;
+}
+#modal .compare .ends b {
+  margin-right: 6px;
+}
+#modal .scenarios button.active {
+  background: white;
+  box-shadow: inset 0 0 0 1px #adc9fa;
+}
+@media (max-width: 1000px) {
+  #modal #paths .path {
+    gap: 5px;
+    font-size: 12px;
+  }
+  #modal #paths .path code {
+    font-size: 12px;
+  }
+  #modal .compare .ends code {
+    display: block;
+    margin: 2px 0;
+  }
+}
+body {
+  overflow: hidden;
+}
+#app {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100dvh;
+}
+#app section {
+  height: auto;
+}
+.brand {
+  color: #72bdff;
+  margin-right: 14px;
+}
+.brand strong {
+  color: white;
+}
+.projects {
+  height: 136px;
+  min-height: 44px;
+  max-height: 65%;
+  overflow: auto;
+}
+#side > .splitter {
+  height: 7px;
+  margin: 8px 0 14px;
+}
+.search {
+  margin-top: 20px;
+}
+.heading {
+  margin-bottom: 20px;
+}
+article > .item + h3,
+article > .bar + h3 {
+  margin-top: 22px;
+}
+button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #5084e1;
+  outline-offset: -2px;
+}
+.inspect > div:first-child button {
+  overflow-wrap: anywhere;
+}
+#modal .inspect .previewGrip {
+  padding: 0;
+  border: 0;
+  overflow: visible;
+}
+#paths code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+#modal .actions {
+  position: sticky;
+  bottom: -1px;
+  background: white;
+  z-index: 4;
+  padding: 8px 0;
+}
+#diff .diffTitle > div {
+  min-width: 0;
+  flex: 1;
+}
+#diff .diffTitle h3,
+#diff .diffTitle small {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+#diff .tools {
+  flex-wrap: wrap;
+}
+#bridgeFooter [role='status'] {
+  max-width: 55%;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1000px) {
+  #diff .diffTitle,
+  #diff .tools {
+    gap: 5px;
+    padding: 10px;
+  }
+  #diff button,
+  .compare button,
+  article button {
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+  .sync small {
+    display: none;
+  }
+  #modal .actions .note {
+    max-width: 260px;
+  }
+  .search input {
+    width: 188px;
+  }
+}
+@media (max-height: 600px) {
+  #topbar,
+  #topbar nav button {
+    height: 44px;
+  }
+  #resetWork,
+  #topbar > button {
+    height: 38px;
+  }
+  #work article {
+    padding: 8px 12px;
+  }
+  #work .sync,
+  #work .search {
+    margin-top: 7px;
+  }
+  #work .sync {
+    padding: 5px 10px;
+  }
+  #work .history {
+    min-height: 92px;
+    flex-basis: 92px;
+  }
+  #work #info {
+    flex-basis: clamp(85px, var(--lower, 104px), max(85px, 100% - 244px));
+  }
+  #modal .compare:has(.scenarios),
+  #modal .compare {
+    padding: 10px 14px;
+  }
+  #modal .compare .bar,
+  #modal .compare .ends,
+  #modal .compare .inspect {
+    margin-block: 5px;
+  }
+  #modal .compare .ends > div {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+  #modal .ends code {
+    display: inline;
+    margin: 0 6px;
+    font-size: 12px;
+  }
+  #modal .compare > .bar button {
+    padding: 4px 8px;
+  }
+  #modal .compare .inspect {
+    height: 192px;
+    min-height: 152px;
+    flex-basis: 165px;
+  }
+  #modal .actions .note {
+    display: none;
+  }
+  #modal .actions {
+    padding: 4px 0;
+  }
+  #modal .compare .scenarios {
+    padding: 2px;
+  }
+  #modal .compare h2 {
+    font-size: 17px;
+  }
+}
+@media (max-width: 801px) {
+  #app section:not(.railClosed) {
+    grid-template-columns: 180px 6px minmax(0, 1fr);
+  }
+  #app section.railClosed {
+    grid-template-columns: 1fr;
+  }
+  #topbar .brand svg {
+    display: none;
+  }
+}

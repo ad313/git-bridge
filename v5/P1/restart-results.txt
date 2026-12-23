@@ -1,0 +1,1 @@
+PASS Chrome process restart: sidebar 222px, preview maximized, diff folded; reset 238px

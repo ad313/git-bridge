@@ -1,0 +1,7 @@
+=== RUN   TestViewer
+    viewer_test.go:99: PASS UI branches, confirmations, range, cancellation, publication, transfer and retrieval
+    viewer_test.go:99: T15 A→D b7d393c544ec64e651e0dcee8dca79581244368d b467464ddac8738ab5b531035d533612089c599d 6 paths 2631 bytes
+    viewer_test.go:241: Go heap peak sampled 100ms bytes 9127688
+--- PASS: TestViewer (137.46s)
+PASS
+ok  	gitbridge/p4/internal/core	137.807s
