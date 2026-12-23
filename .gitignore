@@ -1,0 +1,13 @@
+archive/
+git-bridge/
+config.psd1
+state/
+logs/
+.bridge.lock
+**/bin/
+**/obj/
+GitBridge.exe
+GitBridge-win-x64.zip
+.publish-check/
+.ui-test/
+

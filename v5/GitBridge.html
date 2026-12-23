@@ -1,0 +1,1011 @@
+<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>GitBridge · 交互原型</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#203149;font:14px "Segoe UI","Microsoft YaHei",sans-serif;--line:#dfe5ed;--blue:#225fda}header,footer,.bar,button,.row,nav{display:flex;align-items:center;gap:10px}header{background:#142641;color:white;height:60px;padding:0 24px;gap:24px}strong{font:650 21px Segoe UI}svg{flex:none}button,input{font:inherit;color:inherit;background:white;border:1px solid #d5deea;border-radius:7px;padding:8px 13px}button{cursor:pointer;white-space:nowrap;justify-content:center}button:hover{filter:brightness(.95);background-color:#e6efff;color:#164fae}header button,aside button,.flat{background:transparent;border:0}header button{height:60px;border-radius:0;color:#c5d2e6}header .active{box-shadow:inset 0 -3px #6eabff;background:#213959;color:white}.push{margin-left:auto}.primary{background:var(--blue);color:white;border-color:transparent}section{display:grid;grid-template-columns:244px 1fr;height:calc(100vh - 92px)}aside{background:#f6f8fc;border-right:1px solid var(--line);padding:16px 12px;overflow:auto}aside button{width:100%;justify-content:start;height:41px}aside .active,.selected{background:#e3edff;color:#154fbb;font-weight:600}small,.muted,footer{font-size:13px;color:#62728a}aside .bar{height:40px;padding:0 10px;color:#61728b;font-weight:600;font-size:13px}aside .bar button{width:auto;padding:4px}hr{border:none;border-top:1px solid var(--line);margin:18px 0}em{font:12px Microsoft YaHei;background:#e7f6f1;color:#08795e;border-radius:5px;padding:3px 7px}.tag{background:#fff1d7;color:#97560a}main{min-width:0;overflow:auto;display:flex;flex-direction:column}article{padding:20px 26px}h2,h3,p{margin:0}h2{font-size:22px}h3{font-size:16px}p{margin-top:7px;line-height:1.6}.sync{background:#f1f6ff;border:1px solid #d7e6ff;padding:12px 16px;border-radius:9px;margin-top:18px;gap:18px}.sync b,.blue{color:var(--blue)}.history{flex:1;min-height:205px;overflow:auto}.row{display:grid;grid-template-columns:55px minmax(200px,1fr) 105px 90px 122px;padding:0 24px;border-bottom:1px solid #eef1f5;min-height:43px;cursor:pointer}.row:hover{background:#edf4ff}.row.head{position:sticky;top:0;background:#f6f8fb;color:#63748c;font-size:12px;min-height:33px;z-index:1;cursor:default}.selected{box-shadow:inset 3px 0 var(--blue)}code{font:14px Consolas;color:#3d608d}.detail{display:grid;grid-template-columns:1fr 1fr;padding:20px 26px;border-top:1px solid #ccd6e4;gap:24px;box-shadow:0 -3px 9px #16355606}.detail>div+div{border-left:1px solid var(--line);padding-left:24px}.green{color:#008365}.red{color:#bd4545}footer{height:32px;background:#f6f8fc;border-top:1px solid var(--line);padding:0 22px;font-size:12px}dialog{width:min(490px,95vw);border:none;border-radius:14px;color:inherit;padding:26px;box-shadow:0 18px 80px #18273c40}dialog::backdrop{background:#12213b55}dialog p{margin:18px 0;line-height:2}dialog input[type=text]{width:100%}.item{padding:18px 0;border-bottom:1px solid var(--line)}input[type=search]{width:248px;font-size:13px}input{accent-color:var(--blue)}@media(max-width:1050px){section{grid-template-columns:200px 1fr}.row{grid-template-columns:40px 1fr 75px 60px 90px;padding:0 10px;font-size:13px}header{gap:6px}.bar{flex-wrap:wrap}.sync{gap:9px}article{padding:14px}.detail{padding:12px;gap:8px}}@media(max-width:800px){header,nav{flex-wrap:wrap;height:auto;gap:2px}header button{height:40px}section{display:block;height:auto}aside button{display:inline-flex;width:auto}aside{padding:6px}hr{margin:3px}.detail{grid-template-columns:1fr}.history{max-height:420px}.row{min-width:620px}footer{height:auto;flex-wrap:wrap}.detail>div+div{padding:0;border:0}}
+</style>
+<header id="topbar"></header><section><aside id="side"></aside><main id="work"></main></section><footer id="bridgeFooter"></footer><dialog id="modal"></dialog>
+<script>
+const icons={repo:'M5 3h14v18H5Q3 21 3 19V5Q3 3 5 3M3 18q0-2 2-2h14M8 7h6',branch:'M6 3v12m3 3a3 3 0 1 1-6 0 3 3 0 1 1 6 0M21 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0M18 9q0 9-9 9',box:'M3 8l9-5 9 5v10l-9 4-9-4zM3 8l9 5 9-5m-9 5v9',time:'M3 11a9 9 0 1 1 2 7M3 5v6h5m4-4v6l4 2',down:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',up:'M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5',plus:'M4 12h16M12 4v16',pc:'M3 4h18v13H3zM8 21h8m-4 0v-4',link:'M9 15l6-6M8 10l-3 3a4 4 0 0 0 6 6l3-3M10 8l3-3a4 4 0 0 1 6 6l-3 3'}
+const I=(k,s=17)=>'<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>',B=(title,fn,c='')=>'<button class="'+c+'" onclick="'+fn+'">'+title+'</button>',esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+let desk=false,page=0,p=0,b=0,sel=0,q='',projects=['order-service','web-console','shared-sdk'],heads=[0,1,0],tabs=['工作区','交接包','操作记录','设备与存储'],logs=['导入服务端快照','确认快进更新','导出交接包','导入项目授权']
+const branches=()=>['develop','main',p===0?'feature/refund':p===1?'feature/search':'feature/cache','release/2.4']
+const data=()=>[[['修复重复退款导致的订单状态异常','补充退款接口幂等校验','合并支付回调分支到 develop','优化订单列表分页查询','处理支付回调超时重试','统一订单状态枚举','更新订单模块集成测试','调整数据库连接池配置','初始化订单服务'],['调整搜索面板布局','修复筛选条件重置','优化表格渲染','更新路由配置','初始化控制台'],['优化缓存过期策略','新增缓存读写测试','更新 SDK 文档','初始化工具库']][p]||['初始化项目']][0]
+function rows(index=b){return scenarioRows(index)}function baseRows(index=b){let b=index;let a=data(),v=b===0?a:b===2?['新增'+branches()[2].split('/')[1]+' 功能测试',...a.slice(1)]:b===3?['准备发布 2.4',...a.slice(-3)]:a.slice(-3);return v.map((t,i)=>{let j=a.includes(t)?a.indexOf(t):10+b;return {t,id:(0x8f3ac21+p*98117+j*1734191).toString(16),author:['林辰','陈远','许宁'][j%3],date:'12-'+(22-Math.floor(i/3))+' '+['15:42','13:06','09:28'][i%3]}})}
+function go(n){page=n;render()}
+function choose(n,k){p=n;b=k;sel=0;q='';go(0)}
+function divider(axis,label){
+ return '<div class="splitter" data-axis="'+axis+'" role="separator" tabindex="0" aria-label="'+label+'" aria-orientation="'+(axis==='height'?'horizontal':'vertical')+'" title="'+label+'，双击恢复默认"></div>'
+}
+const layout=document.querySelector('section'),foldedGroups=new Set()
+side.insertAdjacentHTML('afterend',divider('sidebar','调整项目和分支栏宽度'))
+const layoutKey='GitBridge.prototype.layout.v1:'+location.pathname
+const workSizes=['--sidebar','--lower','--summary']
+let warningTimer
+function warnLayout(){
+ let box=document.getElementById('layoutAlert')
+ if(!box){box=document.createElement('div');box.id='layoutAlert';box.setAttribute('role','status')}
+ ;(diff.open?diff:document.body).append(box)
+ box.textContent='浏览器未能保存或读取布局，当前调整仅在本次打开时有效。'
+ clearTimeout(warningTimer);warningTimer=setTimeout(()=>box.remove(),5500)
+}
+function readLayout(target,names,classes,key){
+ try{
+  const state=JSON.parse(localStorage.getItem(layoutKey+key)||'{}')||{}
+  for(const name of names)if(/^\d+(\.\d+)?(px|%)$/.test(state[name]))target.style.setProperty(name,state[name])
+  for(const name of classes)target.classList.toggle(name,state[name]===true)
+  if(target===layout)for(const i of [0,1])if(state.groups?.includes(i))foldedGroups.add(i)
+ }catch{warnLayout()}
+}
+function saveLayout(target){
+ const ws=target===layout,preview=target.dataset.layout,state={}
+ for(const name of ws?workSizes:preview?['--commitRatio']:['--rail']){
+  const value=target.style.getPropertyValue(name)
+  if(value)state[name]=value
+ }
+ for(const name of ws?['railClosed']:['maximized','fold'])if(target.classList.contains(name))state[name]=true
+ if(ws&&foldedGroups.size)state.groups=[...foldedGroups]
+ try{
+  const key=layoutKey+(ws?'.work':preview?'.'+preview:'.diff')
+  if(Object.keys(state).length)localStorage.setItem(key,JSON.stringify(state))
+  else localStorage.removeItem(key)
+ }catch{warnLayout()}
+}
+function resetWorkspace(){
+ workSizes.forEach(v=>layout.style.removeProperty(v))
+ layout.classList.remove('railClosed')
+ side.querySelectorAll('.groupToggle[aria-expanded=false]').forEach(btn=>btn.click())
+ foldedGroups.clear()
+ document.getElementById('sidebarToggle').outerHTML=sidebarControl()
+ saveLayout(layout)
+}
+function resetViewer(){
+ diff.style.removeProperty('--rail')
+ if(diff.classList.contains('fold'))railButton.click()
+ diff.classList.remove('maximized')
+ updateDiffSize();saveLayout(diff)
+}
+readLayout(layout,workSizes,['railClosed'],'.work')
+function sidebarControl(){
+ const open=!layout.classList.contains('railClosed'),label=open?'收起项目和分支栏':'展开项目和分支栏'
+ return '<button id=sidebarToggle aria-controls=side aria-expanded="'+open+'" aria-label="'+label+'" title="'+label+'" onclick="layout.classList.toggle(\'railClosed\');saveLayout(layout);this.outerHTML=sidebarControl()"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M9 4v16 '+(open?'M17 9l-3 3 3 3':'M14 9l3 3-3 3')+'"/></svg></button>'
+}
+function arrangeGroups(){
+ side.querySelectorAll('.bar').forEach((bar,k)=>{
+  const group=document.createElement('div'),btn=document.createElement('button')
+  group.id='sideGroup'+k
+  while(bar.nextElementSibling?.tagName==='BUTTON')group.append(bar.nextElementSibling)
+  bar.after(group)
+  btn.className='groupToggle'
+  btn.innerHTML='<svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4L6 8L10 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'+bar.firstChild.textContent
+  bar.firstChild.replaceWith(btn)
+  btn.setAttribute('aria-controls',group.id)
+  function sync(){group.hidden=foldedGroups.has(k);btn.setAttribute('aria-expanded',String(!group.hidden))}
+  btn.onclick=()=>{if(group.hidden)foldedGroups.delete(k);else foldedGroups.add(k);sync();saveLayout(layout)}
+  sync()
+ })
+}
+const headerObserver=new ResizeObserver(entries=>{for(const e of entries)if(e.target.isConnected)work.style.setProperty('--headSize',e.target.offsetHeight+'px')})
+function adjustSplit(el,delta){
+ const key=el.dataset.axis,vertical=key==='height',prev=el.previousElementSibling
+ const current=vertical?el.nextElementSibling.offsetHeight:prev.offsetWidth
+ const [prop,min,max]=vertical?['--lower',105,work.clientHeight-work.firstElementChild.offsetHeight-137]:key==='sidebar'?['--sidebar',182,Math.min(layout.clientWidth*.42,layout.clientWidth-625)]:['--summary',210,el.parentElement.clientWidth-285]
+ if(delta===null)layout.style.removeProperty(prop)
+ else layout.style.setProperty(prop,Math.max(min,Math.min(max,current+(vertical?-delta:delta)))+'px')
+ saveLayout(layout)
+}
+layout.addEventListener('pointerdown',e=>{
+ const el=e.target.closest('.splitter')
+ if(!el||e.button!==0)return
+ const coord=el.dataset.axis==='height'?'clientY':'clientX'
+ let last=e[coord]
+ el.setPointerCapture(e.pointerId);el.classList.add('moving')
+ el.onpointermove=ev=>{if(el.hasPointerCapture(ev.pointerId)){adjustSplit(el,ev[coord]-last);last=ev[coord]}}
+ el.onlostpointercapture=()=>{el.classList.remove('moving');el.onpointermove=null}
+})
+layout.addEventListener('dblclick',e=>{if(e.target.matches('.splitter'))adjustSplit(e.target,null)})
+layout.addEventListener('keydown',e=>{
+ if(!e.target.matches('.splitter'))return
+ const keys=e.target.dataset.axis==='height'?['ArrowUp','ArrowDown']:['ArrowLeft','ArrowRight']
+ if(keys.includes(e.key)){e.preventDefault();adjustSplit(e.target,e.key===keys[0]?-12:12)}
+})
+function render(){
+ saveDemo()
+topbar.innerHTML=sidebarControl()+'<div class="bar" style="margin-right:14px;color:#72bdff">'+I('branch',29)+'<strong style="color:white">GitBridge</strong></div><nav>'+tabs.map((t,i)=>B(I(['repo','box','time','pc'][i])+t,'go('+i+')',i===page?'active':'')).join('')+'</nav><button class=push id=resetWork onclick=resetWorkspace() title=恢复工作区默认布局>恢复默认布局</button>'+B(I('pc')+(desk?'服务端':'客户端')+' ⇄','desk=!desk;choose(p,heads[p])','')
+side.innerHTML='<div class="bar">项目 · '+projects.length+B(I('plus')+' 添加','add()','push')+'</div>'+projects.map((t,i)=>B(I('repo')+t,'choose('+i+',heads['+i+'])',p===i?'active':'')).join('')+'<hr><div class="bar">'+(desk?'裸库分支':'本地分支')+'</div>'+branches().map((t,i)=>B(I('branch')+t+(!desk&&i===heads[p]?'<em class="push">当前</em>':''),'choose(p,'+i+')',b===i?'active':'')).join('')+'<hr>'+B(I('link')+'项目设置','settings()')
+arrangeGroups();headerObserver.disconnect();bridgeFooter.innerHTML='<span class="green">●　设备已配对</span>　'+(desk?'本地测试裸库':running()?'正在合并':'工作区干净')+'<span class="push">交互原型　·　模拟数据　 |　 点击右上角切换设备视角</span>'+(running()?B('模拟外部处理','showVS()'):'')+'<button id=resetDemo onclick=askResetDemo()>重置演示数据</button>'
+if(page)return other()
+let br=branches()[b],cur=branches()[heads[p]]
+work.innerHTML='<article><div class="bar"><div><h2>'+projects[p]+'</h2><p class="muted">'+(desk?'本地裸库　D:/repos/':'工作目录　D:/work/')+projects[p]+(desk?'.git':'　·　已检出 '+cur)+'</p></div>'+B(I('down')+'导入交接包','receive()','push')+B(I('up')+'导出交接包','sendPack()','primary')+'</div><div class="bar sync">'+I('link',21)+'<b>'+(desk?'客户端 → 服务端':'客户端 → 服务端')+'</b><span>'+cur+'</span><span>'+(desk?(reviewed?'待导出回执':'1 个回交包待复核'):pending()+' 条提交待交接')+'</span><small class="push">上次快照　12-22 09:28</small>'+B(desk?(reviewed?'导出回执':'复核回交'):'检查更新',desk?(reviewed?'sendPack()':'review()'):'check()')+'</div><div class="bar" style="margin-top:20px"><h3>提交记录</h3>'+I('branch')+'<b class="blue">'+br+'</b>'+(!desk&&(cur===br)?'<em>已检出</em>':desk?'':B('切换到此分支','checkout()','primary'))+'<input type=search id=query class=push placeholder="搜索提交说明、作者或 ID" oninput="q=this.value;window.list()"></div></article><div class=history id=historyList></div>'+divider('height','调整提交详情高度')+'<div id=info></div>'
+const banner=mergeBanner();if(banner)work.querySelector('.sync').outerHTML=banner;headerObserver.observe(work.firstElementChild);query.value=q;list()}
+function pending(){if(job()?.phase==="snapshot"&&job().local)return job().local.length;if(job()?.phase==="done")return job().count;return heads[p]===0?Math.min(2,data().length):heads[p]===1?0:1}
+function list(){let a=rows(),matches=a.map((r,i)=>i).filter(i=>Object.values(a[i]).join(' ').toLowerCase().includes(q.toLowerCase()));if(!matches.includes(sel))sel=matches[0]
+historyList.innerHTML='<div class="row head"><span>分支图</span><span>提交说明</span><span>提交 ID</span><span>作者</span><span>时间</span></div>'+matches.map(i=>{let r=a[i],fork=!q&&!p&&!b&&job(b)?.phase!=='done',x=fork&&i===4?34:12;return '<div tabindex=0 onkeydown="if(event.key===\'Enter\')this.click()" onclick="sel='+i+';list()" class="row '+(sel===i?'selected':'')+'"><svg width=46 height=42 style="overflow:visible"><path stroke="#4787eb" stroke-width=2 fill=none d="M12 '+(i? -1:21)+'V'+(i===a.length-1?21:44)+'"/>'+(fork&&i>=2&&i<=5?'<path stroke="#13a68c" stroke-width=2 fill=none d="'+(i===2?'M12 21 Q34 21 34 44':i===5?'M34 -1 Q34 21 12 21':'M34 -1V44')+'"/>':'')+'<circle cx='+x+' cy=21 r=5 fill="'+(x===12?'#286aea':'#13a68c')+'" stroke="white" stroke-width=1.5/></svg><span>'+r.t+(!desk&&b===heads[p]&&i<pending()?'　<em class=tag>待交接</em>':'')+'</span><code>'+r.id+'</code><span>'+r.author+'</span><small>'+r.date+'</small></div>'}).join('')
+let r=a[sel],f=['Order','Console','Cache'][p]||'App'
+info.innerHTML=!r?'<article>没有匹配的提交，请调整搜索条件。</article>':'<div class=detail><div><div class=bar><b>提交详情</b><code>'+r.id+'</code></div><p><b>'+r.t+'</b></p><p class=muted>'+r.author+'　·　2026-'+r.date+'</p><p class=muted>父提交　'+(r.parents?r.parents.join(' · '):r.merge?r.merge.base+' · '+r.merge.tip:r.parent||a[sel+1]?.id||'无')+'</p></div>'+divider('summary','调整提交详情和变更文件宽度')+workspaceFiles(r)+'</div>'}
+</script>
+<script>
+function pop(t,s,label,fn){modal.innerHTML='<h3>'+t+'</h3><p>'+s+'</p><div class=bar>'+B(label?'取消':'关闭','modal.close()','push')+(label?B(label,fn,'primary'):'')+'</div>';presentWindow(modal)}
+function done(t){modal.close();logs.unshift(t);render();pop(t,'仅演示操作结果，未读写实际仓库或文件。')}
+function checkout(){if(guardMerge())return;pop('切换工作区分支',projects[p]+'　'+branches()[heads[p]]+' → '+branches()[b]+'<br>工作区干净，可以切换。<br><label><input type=checkbox id=dirty> 模拟存在会被覆盖的修改</label>','确认切换','switchNow()')}
+function switchNow(){if(dirty.checked)return pop('已阻止切换','请先提交或暂存冲突文件。当前分支和本地修改已保留。');heads[p]=b;done('已切换到 '+branches()[b])}
+function add(){pop(desk?'添加本地裸库':'导入项目授权','模拟'+(desk?'选择本地测试裸库':'读取服务端导出的 .gbpair')+'<br><input id=nameBox type=text maxlength=20 value="inventory-api"><small id=errorText></small>','添加项目','saveProject()')}
+function saveProject(){let n=nameBox.value.trim();if(!/^[\w.-]+$/.test(n)||projects.includes(n))return errorText.textContent='请使用未重复的英文项目名，可含数字、点、下划线和短横线。';projects.push(n);heads.push(0);modal.close();choose(projects.length-1,0)}
+function settings(){pop('项目设置 · '+projects[p],desk?'本地裸库　D:/repos/'+projects[p]+'.git<br>回交映射　develop → develop<br>可从设备页导出项目授权。':'工作目录　D:/work/'+projects[p]+'<br>授权来源　服务端<br>新增项目需导入服务端签发的授权。','查看设备与授权','modal.close();go(3)')}
+let packs=['order-service · develop　12-21 17:20'],reviewed=false
+function openPreview(kind){
+ const view=modal.querySelector('.compare'),head=view.firstElementChild,body=view.querySelector('.inspect')
+ view.dataset.layout=kind
+ readLayout(view,['--commitRatio'],['maximized'],'.'+kind)
+ const reset=document.createElement('button'),size=document.createElement('button')
+ reset.textContent='恢复默认布局';reset.title='仅重置当前窗口的分栏比例和大小'
+ head.append(reset,size)
+ const handle=document.createElement('span')
+ handle.className='splitter previewGrip';handle.tabIndex=0
+ handle.setAttribute('role','separator');handle.setAttribute('aria-orientation','vertical')
+ handle.setAttribute('aria-label','调整提交列表和变更文件宽度')
+ handle.title='左右拖动调整分栏，双击恢复默认比例'
+ body.firstElementChild.after(handle)
+ function refresh(){
+  const max=view.classList.contains('maximized')
+  size.innerHTML='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">'+(max?'<path d="M5 5V2H14V11H11"/><rect x="2" y="5" width="9" height="9"/>':'<rect x="2" y="2" width="12" height="12"/>')+'</svg>'+(max?'还原':'最大化')
+  size.setAttribute('aria-pressed',String(max))
+ }
+ size.onclick=()=>{view.classList.toggle('maximized');refresh();saveLayout(view)}
+ reset.onclick=()=>{view.classList.remove('maximized');view.style.removeProperty('--commitRatio');refresh();saveLayout(view)}
+ function resize(x){
+  const w=body.clientWidth
+  const px=Math.max(234,Math.min(w-295,x))
+  view.style.setProperty('--commitRatio',(px/w*100).toFixed(4)+'%')
+  saveLayout(view)
+ }
+ let offset
+ handle.onpointerdown=e=>{
+  if(e.button!==0)return
+  offset=e.clientX-handle.getBoundingClientRect().left
+  handle.setPointerCapture(e.pointerId);handle.classList.add('moving')
+ }
+ handle.onpointermove=e=>{if(handle.hasPointerCapture(e.pointerId))resize(e.clientX-body.getBoundingClientRect().left-body.clientLeft-offset)}
+ handle.onlostpointercapture=()=>handle.classList.remove('moving')
+ handle.ondblclick=()=>{view.style.removeProperty('--commitRatio');saveLayout(view)}
+ handle.onkeydown=e=>{
+  if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();resize(body.firstElementChild.offsetWidth+(e.key==='ArrowRight'?16:-16))}
+ }
+ refresh();presentWindow(modal)
+}
+function sendPack(){if(guardMerge())return;if(serverJob()?.phase==='blocked')return serverPreview(serverJob().m,'back');if(serverJob()?.phase==='written')return sendReceipt();
+ const source=desk?'服务端':'客户端',target=desk?'客户端':'服务端'
+ modal.innerHTML='<div class="compare outgoing"><div class=bar><h2>导出预览</h2><em>增量包 · .gbx</em><small class=push>'+projects[p]+'　·　'+source+' → '+target+'</small></div><div class=ends><div><b class=blue>'+source+' · 本次导出</b><div id=outHead></div></div><div><b>'+target+' · 最近已知版本</b><div id=outBase></div></div></div><div class=bar><b>导出分支</b>'+branches().map((t,i)=>'<label><input type=checkbox name=pick data-index="'+i+'" value="'+t+'" '+(i===b?'checked':'')+' onchange="showExport()"> '+t+'</label>').join('')+'</div><div class=bar style="margin-top:18px"><b id=outCount></b><small class=push>按最近收到的快照或回执估算</small></div><div class=inspect><div id=outList></div><div id=paths></div></div><div class=bar><small class=note id=estimate></small>'+B('取消','modal.close()','push')+'<button id=generate class=primary onclick="publishPack()">生成交接包</button></div></div>'
+ showExport();openPreview('export')
+}
+function showExport(id){
+ const picked=[...modal.querySelectorAll('[name=pick]:checked')],items=[],f=['Order','Console','Cache'][p]||'App',dir='src/modules/'+f.toLowerCase()+'/'
+ const files=commitFiles()
+ files[0].unshift('M '+dir+'api/validate.ts')
+ for(let input of picked){
+  let k=Number(input.dataset.index),a=rows(k),n=k===0?Math.min(2,a.length):k===1?0:1
+  const merged=job(k)?.phase==='done'?job(k):null
+  if(merged)n=merged.count;else if(job(k)?.local)n=job(k).local.length
+  a.slice(0,n).forEach((r,i)=>items.push({...r,branch:input.value,tip:a[0],base:merged?{id:merged.tip,t:'已合并的服务端快照'}:a[n],files:r.files||files[k||(merged?i-1:i)]}))
+ }
+ const r=items.find(v=>v.id===id)||items[0],receipt=desk&&reviewed&&picked.length
+ exportPreview=items;outCount.textContent='待导出提交 · '+items.length+'　 /　已选 '+picked.length+' 个分支'
+ outHead.innerHTML=r?'<code>'+r.branch+' @ '+r.tip.id+'</code>'+r.tip.t:'<p>没有待导出提交</p>'
+ outBase.innerHTML=r?.base?'<code>'+r.branch+' @ '+r.base.id+'</code>'+r.base.t:'<p>'+(r?'首次交接，暂无共同版本':'—')+'</p>'
+ outList.innerHTML=items.map(v=>B('<b>'+v.t+'</b><small>'+v.branch+'　·　'+v.id+'　·　'+v.files.length+' 个文件</small><small>'+v.author+'　'+v.date+'</small>',"showExport('"+v.id+"')",v===r?'selected':'')).join('')||'<article>'+(picked.length?'所选分支没有新增提交':'请选择要导出的分支')+'</article>'
+ renderFiles(r,'选择有新增提交的分支后可查看文件。')
+ packageFiles(outList,items,!id)
+ generate.disabled=!items.length&&!receipt
+ estimate.textContent=generate.disabled?'暂无可导出内容':(items.length?'预计 '+(items.length*60+8)+' KB　·　':'仅回执　·　')+'自动携带待发回执，生成后请手动转交。'
+}
+
+function publishPack(){let v=[...document.querySelectorAll("[name=pick]:checked")].map(x=>x.value);if(!v.length)return pop('未生成交接包','请至少选择一个分支。','重新选择','sendPack()');captureExport(exportPreview,v,desk?'服务端快照':'客户端回交');packs.unshift(projects[p]+' · '+v.join(', '));page=1;done('已模拟生成交接包')}
+
+function check(){if(guardMerge())return;pop('检查更新',projects[p]+' / '+branches()[heads[p]]+'<br>对比最近导入的快照，本地没有可快进的更新。<br>要获取新的快照，请先导入服务端交接包。','导入交接包','receive()')}
+function review(){pop('复核回交 · 仅本地测试裸库',projects[p]+' / '+(received?.p===p?branches()[received.b]:'develop')+'<br>'+(received?.p===p?received.t:data()[0])+'<br>示例检查通过，允许快进。不会写入公司网络。','模拟确认写入','reviewed=true;done(\'回交已复核，待导出回执\')')}
+function other(){let item=(s,l,f)=>'<div class=item><div class=bar>'+s+(l?B(l,f,'push'):'')+'</div></div>'
+work.innerHTML='<article><div class=bar><h2>'+tabs[page]+'</h2>'+B('返回工作区','go(0)','push')+'</div><hr>'+(page===1?'<div class=bar>'+B('导入交接包','receive()')+B('导出交接包','sendPack()','primary')+B('导入历史','historyPage()','push')+B('导出历史','historyPage(true)')+'</div><hr><h3>待处理</h3>'+(desk?returnBanner():item(projects[p]+' · 离线快照','检查更新','check()'))+'<hr><h3>发件箱</h3>'+packs.map((label,i)=>packItem(item,label,i)).join(''):page===2?logTools():'<h3>设备配对</h3>'+item('客户端　⇄　服务端　<em>已配对</em>','配对流程','pair()')+item('项目授权 · .gbpair',desk?'导出项目授权':'导入项目授权',desk?'done(\'已模拟导出授权\')':'add()')+'<hr><h3>本机存储</h3>'+item('离线快照  246 MB　　交接包  18 MB　　可清理缓存  32 MB','清理预览','pop(\'清理预览\',\'仅清理已完成任务的临时缓存，保留未决交接包和操作记录。\')'))+'</article>';if(page===2)filterLog('')}
+
+function pair(){pop('设备配对流程','① 服务端导出邀请，客户端导入。<br>② 直接对照服务端完整指纹后导出应答。<br>③ 服务端核对客户端指纹并导入应答。<br>④ 单独传递项目授权文件。')}
+
+</script><style>
+.outgoing label{cursor:pointer;background:#f1f5fb;border-radius:6px;padding:6px 10px}.outgoing label:has(:checked){background:#e3edff;color:#154fbb}.outgoing .inspect>div{max-height:290px;overflow:auto}.outgoing button:disabled{opacity:.45;cursor:default}dialog:has(.compare){width:min(1000px,96vw);padding:0;border-radius:12px;max-height:94vh}
+.compare{padding:24px}.compare h2{font-size:20px}.ends,.inspect{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}.ends>div{border:1px solid var(--line);padding:15px;border-radius:8px;min-width:0}.ends>div:first-child{background:#f2f7ff;border-color:#cbdfff}.ends code{display:block;margin:10px 0 5px}.inspect{grid-template-columns:42% 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;gap:0;min-height:276px}.inspect>div{min-width:0}.inspect>div+div{border-left:1px solid var(--line);padding:16px}.inspect button{justify-content:start;width:100%;display:block;text-align:left;white-space:normal;border:0;border-radius:0;border-bottom:1px solid var(--line);padding:15px}.inspect small{display:block;margin-top:6px;font-weight:400}.compare .path{display:flex;align-items:start;gap:10px;padding:12px 0;border-top:1px solid #eef1f5;overflow-wrap:anywhere}.path code{color:#213956}.compare .active{color:var(--blue);border-color:#95bfff;background:#edf5ff}.compare .note{background:#f5f7fa;padding:10px 14px;line-height:1.7;border-radius:6px}.compare .bar{flex-wrap:wrap}
+@media(max-width:760px){.compare{padding:14px}.inspect{grid-template-columns:1fr}.inspect>div+div{border:0}.ends{gap:6px}.ends>div{padding:8px}}
+</style>
+<script>
+let incoming=[],localOnly=[],received=null
+function receive(switching=false){if(desk)return serverPreview();if(!switching)previewMode=desk?'ff':currentMode();
+ const a=baseRows(b);if(!desk&&previewMode!=='ff'&&a.length===1)a.push({...a[0],id:'1ee83af',t:'建立共同基线'});const n=desk||previewMode==='ff'?0:Math.min(b===0?2:1,a.length-1),base=a[n],name=['orders','console','cache'][p]||'app',root='src/modules/'+name+'/',test='tests/'+name+'/'
+ const change=(r,i)=>({...r,files:[
+ ['M '+root+'api/validate.ts','M '+root+'services/'+name+'.ts','M '+root+'models/status.ts','A '+test+'regression.spec.ts'],
+ ['M '+root+'api/validate.ts','A '+test+'validation.spec.ts'],
+ ['M '+root+'index.ts','D '+root+'legacy/adapter.ts','M docs/'+name+'/usage.md']
+ ][i]})
+ localOnly=a.slice(0,n).map((r,i)=>({...r,files:commitFiles()[b||i]}))
+ const titles=[['修复订单导出时的金额精度','校验批量导出的日期范围','移除旧版订单导出适配器'],['修复列表渲染闪烁','校验筛选参数','移除旧版列表适配器'],['修复缓存过期时间计算','校验缓存键','移除旧版缓存适配器']][p]||['更新项目服务','增加参数校验','移除旧版适配器']
+ incoming=titles.map((t,i)=>change({t,id:(0xac982be+p*9823+b*1234-i*209871+(desk?0:previewMode==="ff"?0x200000:previewMode==="auto"?0x100000:0)).toString(16),author:['许宁','林辰','陈远'][i],date:['12-22 17:20','12-22 16:08','12-22 15:49'][i]},i))
+ incoming.forEach((v,i)=>v.parent=incoming[i+1]?.id||base.id);localOnly.forEach((v,i)=>v.parent=localOnly[i+1]?.id||base.id)
+ const src=desk?'客户端':'服务端',dst=desk?'服务端':'客户端',br=branches()[b]
+ modal.innerHTML='<div class=compare><div class=bar><h2>导入预览</h2><em>签名验证通过</em><small class=push>'+projects[p]+' · '+br+'.gbx</small></div><div class=ends><div><b class=blue>'+src+' · 交接包</b><code>'+br+' @ '+incoming[0].id+'</code>'+incoming[0].t+'</div><div><b>'+dst+' · 本地'+(desk?'裸库':'分支')+'</b><code>'+br+' @ '+a[0].id+'</code>'+a[0].t+'</div></div><div class=bar>'+B('包内新增  3','compareList(0)')+B('本地独有  '+n,'compareList(1)')+'<small class=push>共同提交　'+base.id+'</small><em class="'+(n?'tag':'')+'">'+(n?'分支已分叉':'可快进')+'</em></div><div class=inspect><div id=changesList></div><div id=paths></div></div><div class=bar><small class=note>'+(desk?'仅接收回交包，写入裸库前需单独复核。':n?'双方都有新提交。仅导入快照，保留本地提交，需另行合并。':'仅导入快照，工作区保持不变。')+'</small>'+B('取消','modal.close()','push')+B('确认导入','acceptPreview()','primary')+'</div></div>'
+ const conflict=n&&previewMode==='conflict'
+ if(!desk){const status=modal.querySelector('.compare>.bar:nth-child(3) em');status.textContent=conflict?'分支已分叉 · 3 个冲突':n?'分支已分叉 · 无冲突':'可直接快进';if(!conflict)status.className=''}
+ if(conflict){
+  const bar=modal.querySelector('.compare>.bar:nth-child(3)')
+  bar.querySelector('small').insertAdjacentHTML('beforebegin',B('冲突文件  3','compareList(2)','conflictTab'))
+  modal.querySelector('.compare>.bar:last-child').innerHTML='<small class="warnText">预检查发现 3 个冲突文件</small>'+B('取消','modal.close()','push')+B('仅导入快照','saveSnapshot(false)')+B('导入并准备合并','saveSnapshot(true)','primary')
+  const cf=conflictData()
+  localOnly[0].files=['M '+cf[0].path,'M '+cf[1].path,'M '+cf[2].path]
+ }
+ if(!desk)scenarioBar()
+ compareList(conflict?2:0);openPreview('import')
+}
+function compareList(k,i=0){
+ let items=k?localOnly:incoming,r=items[i]
+ modal.querySelectorAll('.compare>.bar:has(+ .inspect) button').forEach((e,j)=>e.classList.toggle('active',j===k))
+ if(k===2)return conflictPreview(i);changesList.innerHTML=items.map((v,j)=>B('<b>'+v.t+'</b><small>'+v.id+'　'+v.author+'　'+v.date+'　'+v.files.length+' 个文件</small>','compareList('+k+','+j+')',j===i?'selected':'')).join('')||'<article>本地没有独有提交</article>'
+renderFiles(r,'本地提交均已包含在交接包中。')
+ packageFiles(changesList,incoming,k===0&&arguments.length===1)
+}
+
+function acceptPreview(){if(desk){reviewed=false;received={p,b,t:incoming[0].t}}done(desk?'已导入回交包':'已导入快照')}
+</script><style>
+.inspect #paths button.path{display:flex;align-items:center;width:100%;gap:10px;border-radius:5px;padding:11px 6px;text-align:left;background:white;border:0;border-top:1px solid #eef1f5;white-space:normal;font-weight:400}
+.inspect #paths button.path:hover{background:#eff5ff;filter:none}
+.path span{color:#215cca;font-size:12px}
+.workFile{width:100%;padding:6px 4px;border:0;justify-content:start;font-size:13px}.workFile code{text-align:left;white-space:normal;overflow-wrap:anywhere;min-width:0;color:#253e5b}.detail>div{min-width:0}#diff{padding:0;width:min(1190px,96vw);max-height:94vh}
+#diff[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;width:min(1320px,96vw);height:min(790px,87vh);max-width:100vw;max-height:100vh;overflow:hidden}
+#diff[open].maximized{width:100vw;height:100dvh;margin:0;border-radius:0}
+#diff .diffTitle{display:flex;align-items:center;padding:16px 20px;gap:12px;border-bottom:1px solid var(--line)}
+.diffTitle>div{min-width:0;flex:1}.diffTitle h3,.diffTitle small{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.diffTitle small{margin-top:6px}
+.diffBody{display:grid;grid-template-columns:clamp(218px,21vw,324px) minmax(0,1fr);min-height:0}
+.fileRail{display:flex;flex-direction:column;min-height:0;background:#f7f9fc;border-right:1px solid var(--line)}
+.fileRail>div:first-child{padding:0 16px;height:46px;flex:none;border-bottom:1px solid var(--line);background:#f2f5fa}
+.fileRows{overflow:auto;padding:8px}
+.fileRows button{width:100%;border:0;background:transparent;justify-content:start;text-align:left;padding:12px 9px;align-items:baseline;white-space:normal}
+.fileRows button:hover{background:#edf2fc}.fileRows button.selected{background:#e1ecff}
+.fileRows span{min-width:0;overflow-wrap:anywhere}.fileRows small{display:block;font-size:12px;font-weight:400;margin-top:4px}
+.fileRows i{font:600 13px Consolas;width:14px;flex:none}
+.diffCode{display:grid;grid-template-rows:46px minmax(0,1fr);min-width:0;min-height:0}
+#diff .sides{border-top:0}#diff #lines{min-height:0;max-height:none;overflow:auto}
+#diff .tools{background:#fafbfd;padding:10px 18px}
+@media(max-width:850px){.diffBody{grid-template-columns:175px minmax(0,1fr)}#diff .sides small{display:none}.pair>div{grid-template-columns:24px 14px 1fr;font-size:12px}}
+@media(max-width:620px){.diffBody{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.fileRows{display:flex;max-height:92px}.fileRows button{min-width:155px}.fileRail>div:first-child,#diff .tools b,#diff .tools small:first-child{display:none}#diff .diffTitle{padding:8px;gap:4px}.diffTitle button{padding:6px}.sides>div{padding:8px}}
+#diff .tools{padding:10px 16px;gap:8px}
+#diff .tools button{padding:7px 10px}
+#diff .jump{color:#1454b9;border-color:#b6cff9}
+#position{color:#1658b9;font-weight:600;white-space:nowrap}
+#lines .target{box-shadow:inset 4px 0 #2365e7,inset -4px 0 #2365e7;position:relative}
+#lines .target:after{content:"";position:absolute;inset:0;border-inline:4px solid #2365e7;pointer-events:none}
+#lines .firstChange:after{border-top:2px solid #2365e7}
+#lines .lastChange:after{border-bottom:2px solid #2365e7}
+#diff.fold .fileRail,#diff.fold .grip{display:none}
+#diff.fold .diffBody{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.grip{cursor:col-resize;position:relative;touch-action:none;z-index:1;background:#edf1f6}
+.grip:after{content:"";position:absolute;inset:0 -3px}
+.grip:before{content:"";position:absolute;height:36px;top:46%;left:2px;border-left:2px solid #93aac7}
+.grip:hover,.grip.dragging{background:#80abf7}
+#diff:has(.dragging){user-select:none}
+@media(min-width:621px){#diff:not(.fold) .diffBody{grid-template-columns:clamp(160px,var(--rail,21vw),40%) 6px minmax(0,1fr)}}
+@media(max-width:620px){.grip{display:none}#diff .tools{padding:6px;gap:4px}#diff .tools button,#diff .diffTitle button{font-size:12px;padding:5px}#diff .tools .push{margin-left:0}#diff .diffTitle{flex-wrap:wrap}#diff .diffTitle>div{flex-basis:100%}}
+#layoutAlert{position:fixed;bottom:44px;right:16px;padding:12px;background:#fff3da;color:#603907;border-radius:6px;z-index:100}#resetWork{font-size:13px}#topbar{gap:clamp(5px,1.4vw,24px)}@media(max-width:1100px){#topbar,#topbar nav{gap:2px}#topbar button{padding-inline:6px}#topbar #sidebarToggle{margin-right:0}#topbar .bar{margin-right:0!important}}@media(max-width:950px){#topbar nav svg{display:none}#topbar strong{font-size:17px}}#sidebarToggle{padding:6px;height:34px;border-radius:5px;margin-right:-10px}
+#sidebarToggle:hover{color:white;background:#365172}
+#side .groupToggle{font-size:13px;gap:6px;color:inherit;font-weight:600}
+#side .groupToggle svg{transition:transform .15s}
+#side .groupToggle[aria-expanded=false] svg{transform:rotate(-90deg)}
+#side .groupToggle:hover{background:#e7edf7}
+#side .bar{justify-content:space-between}
+#side [hidden],section.railClosed #side,section.railClosed>.splitter{display:none}
+.splitter{display:none;position:relative;background:#eef2f7;touch-action:none;cursor:col-resize;z-index:2;outline-offset:-2px}
+.splitter:after,.splitter:before{position:absolute;content:""}
+.splitter:after{inset:0 -3px}
+.splitter:before{width:3px;height:36px;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:4px;background:#9eafc5}
+.splitter[data-axis=height]{cursor:row-resize;flex:0 0 7px}
+.splitter[data-axis=height]:before{width:40px;height:3px}
+.splitter[data-axis=height]:after{inset:-3px 0}
+.splitter:hover,.splitter.moving{background:#a9cbff}
+.splitter:hover:before,.splitter.moving:before{background:#2865ce}
+body:has(.moving){user-select:none}
+@media(min-width:801px){
+ section{grid-template-columns:clamp(182px,var(--sidebar,238px),min(42vw,max(182px,100vw - 625px))) 7px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+ section.railClosed{grid-template-columns:minmax(0,1fr)}
+ #side{border:0;padding-inline:10px}
+ #side button{white-space:normal;overflow-wrap:anywhere;text-align:left;height:auto;min-height:40px}
+ #side .bar button{min-height:30px;white-space:nowrap}
+ .splitter{display:block}
+ #work{container-type:inline-size}
+ #work>article{flex:none}
+ #work .history{min-height:130px;flex:1 0 130px}
+ #info{flex:0 0 clamp(105px,var(--lower,156px),max(105px,100% - var(--headSize,235px) - 137px));min-height:0;overflow:auto}
+ #info .detail{height:100%;grid-template-columns:clamp(210px,var(--summary,45%),calc(100% - 285px)) 7px minmax(0,1fr);padding:0;gap:0;border:0;box-shadow:none}
+ #info .detail>div:not(.splitter){padding:14px 20px;overflow:auto;border:0}
+ #info .detail>.splitter{padding:0;border:0}
+ #info .workFile{gap:6px}
+ #info .workFile code{font-size:13px}
+ @container(max-width:840px){#work article{padding:12px 16px}#work .bar{flex-wrap:wrap}#work .sync{gap:8px}#work .row{grid-template-columns:46px 1fr 76px 55px 92px;padding:0 10px;gap:6px;font-size:13px}#work .row small{font-size:12px}#info .detail>div:not(.splitter){padding:10px}}
+}
+@media(max-width:1050px){#sidebarToggle{margin-right:0}header{gap:4px;padding:0 10px}header button{padding:6px 9px}}
+#modal:has(.compare.maximized){width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}
+#modal .compare.maximized{min-height:100%;display:flex;flex-direction:column}
+#modal .compare.maximized>.inspect{flex:1 0 260px}
+#modal .compare>.bar:first-child button{font-size:13px;padding:7px 11px}
+@media(min-width:761px){
+ #modal .inspect{grid-template-columns:clamp(234px,var(--commitRatio,42%),calc(100% - 295px)) 7px minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:clamp(235px,34vh,365px);min-height:0}
+ #modal .inspect>div{min-height:0;max-height:none;overflow:auto}
+ #modal .inspect #paths{padding:16px}
+ #modal .inspect .previewGrip{display:block}
+}
+@media(max-width:760px){#modal .inspect #paths{padding:12px}#modal .inspect .previewGrip{display:none}}
+#diff::backdrop{background:#14243c73}
+#diff article{padding:20px 24px 16px}
+#diff .bar{flex-wrap:wrap}
+#diff h3{overflow-wrap:anywhere;min-width:0}
+#diff .tools{padding:14px 22px;border-top:1px solid var(--line)}
+#diff button:disabled{opacity:.42;cursor:default}
+#diff .sides,.pair{display:grid;grid-template-columns:1fr 1fr}
+#diff .sides{background:#f2f5fa;border-block:1px solid var(--line)}
+.sides>div{padding:12px 16px}
+.sides>div+div,.pair>div+div{border-left:1px solid #cfdae7}
+#lines{max-height:54vh;overflow:auto;min-height:260px;padding:10px 0}
+.pair>div{display:grid;grid-template-columns:40px 22px 1fr;padding-right:8px;min-width:0;font:14px/27px Consolas,monospace;color:#223752}
+.pair i{font:12px/27px Consolas;text-align:right;padding-right:10px;color:#738296;border-right:1px solid #7189a227;user-select:none}
+.pair b{text-align:center;user-select:none}
+.pair span{white-space:pre-wrap;overflow-wrap:anywhere}
+.pair .minus{background:#ffe2e3;color:#971e31}
+.pair .plus{background:#d9f8e5;color:#096441}
+.pair .blank{background:repeating-linear-gradient(-45deg,#f8fafc,#f8fafc 4px,#edf1f6 4px,#edf1f6 5px)}
+@media(max-width:700px){.pair>div{grid-template-columns:24px 12px 1fr;font-size:12px}.pair i{padding-right:4px}.sides>div{padding:8px}#diff article{padding:12px}}
+</style>
+<dialog id="diff" aria-label="文件内容对比"></dialog>
+<script>
+let previewCommit
+ 
+function endpointDiff(a,b){
+ const n=a.length,m=b.length,d=Array.from({length:n+1},()=>new Uint32Array(m+1))
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)
+  d[i][j]=a[i]===b[j]?1+d[i+1][j+1]:Math.max(d[i+1][j],d[i][j+1])
+ const rows=[]
+ let i=0,j=0
+ while(i<n||j<m){
+  if(i<n&&j<m&&a[i]===b[j]){rows.push(a[i++]);j++;continue}
+  const left=[],right=[]
+  while((i<n||j<m)&&a[i]!==b[j]){
+   if(j===m||i<n&&d[i+1][j]>=d[i][j+1])left.push(a[i++])
+   else right.push(b[j++])
+  }
+  for(let k=0;k<Math.max(left.length,right.length);k++)rows.push([left[k]??null,right[k]??null])
+ }
+ return rows
+}
+// Lists arrive newest first. Keep branch endpoints independent.
+function packageFiles(box,items,initial,history=false){
+ if(!items.length)return
+ const groups=new Map(),multi=new Set(items.map(r=>r.branch)).size>1
+ for(const r of items)for(const f of r.files){
+  const key=JSON.stringify([r.branch,f.slice(2)])
+  if(!groups.has(key))groups.set(key,[])
+  groups.get(key).push({r,f})
+ }
+ const button=document.createElement('button')
+ button.innerHTML='<b>全部变更文件　'+groups.size+'</b><small>本次交接包 · '+items.length+' 条提交</small>'
+ button.style.borderBottom='1px solid #dce4ef'
+ box.prepend(button)
+ button.onclick=()=>{
+  box.querySelectorAll('button').forEach(el=>el.classList.toggle('selected',el===button))
+  const record={id:'交接包',t:'全部变更文件',project:items[0].project,exported:history&&items[0].exported,summary:true,history,files:[],diffs:[],meta:[]}
+  for(const edits of groups.values()){
+   const first=edits.at(-1),last=edits[0]
+   const side=({r,f},k)=>mergeLines(r,f).flatMap(row=>Array.isArray(row)?row[k]===null?[]:[row[k]]:[row])
+   const rows=endpointDiff(side(first,0),side(last,1))
+   const status=!rows.some(Array.isArray)?'N':first.f[0]==='A'?'A':last.f[0]==='D'?'D':'M'
+   record.files.push(status+' '+last.f.slice(2))
+   record.diffs.push(rows.length?rows:['（交接前后文件均不存在）'])
+   record.meta.push((multi?last.r.branch+' · ':'')+edits.length+' 次提交')
+  }
+  renderFiles(record)
+  paths.scrollTop=0
+ }
+ if(initial)button.click()
+}
+function renderFiles(r,empty){
+ previewCommit=r
+ paths.innerHTML=r?'<div class=bar><b>'+(r.summary?'全部变更文件':'变更文件')+' · '+r.files.length+'</b><code class=push>'+r.id+'</code></div><small style="margin-bottom:12px">'+(r.summary?'点击文件查看交接前后差异 · ':'以下路径相对于 ')+esc(r.project||projects[p])+' 仓库根目录</small>'+r.files.map((f,i)=>'<button class=path onclick="openDiff('+i+')"><b class="'+({A:'green',M:'blue',D:'red',N:'blue'}[f[0]])+'">'+({A:'新增',M:'修改',D:'删除',N:'无净变化'}[f[0]])+'</b><code style="flex:1">'+esc(f.slice(2))+'</code>'+(r.summary?'<small>'+esc(r.meta[i])+'</small>':'')+'<span>对比 ›</span></button>').join(''):'<small>'+empty+'</small>'
+}
+function sampleDiff(file){
+ const path=file.slice(2),name=path.split('/').pop().split('.')[0]
+ if(file[0]==='A')return ['import { describe, expect, it } from "vitest";','import { validate } from "../src/api/validate";','','describe("'+name+'", () => {','  it("拒绝无效请求", () => {','    expect(validate(null)).toBe(false);','  });','});'].map(s=>[null,s])
+ if(file[0]==='D')return (path.endsWith('.js')?['const build = require("./build");','','build({ version: "2.3" });']:['import { legacyExport } from "./export";','','export function adapt(rows: Row[]) {','  return legacyExport(rows);','}']).map(s=>[s,null])
+ if(path==='package.json')return ['{','  "name": "'+projects[p]+'",',['  "version": "2.3.0"','  "version": "2.4.0"'],'}']
+ if(path.endsWith('.md'))return path.includes('releases')?['# 发布记录','',[null,'## 2.4.0'],[null,'- 更新构建流程，移除旧版发布脚本。'],[null,''],'## 2.3.0']:['# 使用说明','',['请调用旧版导出接口。','请统一调用 exportRows。']]
+ if(path.endsWith('index.ts'))return [['export { adapt } from "./legacy/adapter";','export { exportRows } from "./export";'],'export * from "./models/status";']
+ if(path.includes('validate'))return ['export function validate(input: RequestData | null) {',[null,'  if (!input) return false;'],[null,'  if (input.start > input.end) return false;'],['  return true;','  return Boolean(input.id);'],'}']
+ if(/Types|status/.test(path))return ['export type Status =','  | "pending"',['  | "paid";','  | "paid"'],[null,'  | "refunded";'],'','export interface Result {','  status: Status;','}']
+ if(name==='orders')return ['import type { Order } from "../models/order";','','export function exportRows(orders: Order[]) {','  return orders.map(order => ({','    id: order.id,',['    amount: order.amount / 100,','    amount: (order.amount / 100).toFixed(2),'],[null,'    currency: order.currency,'],'    status: order.status','  }));','}'].concat(extraRows(true))
+ if(name!=='OrderService')return ['export function normalize(value: string) {',['  return value;','  return value.trim();'],'}']
+ return ['import type { Order } from "./OrderTypes";','import { saveOrder } from "./repository";','','export async function refund(order: Order) {',['  await saveOrder(order);',null],[null,'  if (order.status === "refunded") {'],[null,'    return order;'],[null,'  }'],[null,''],'  order.status = "refunded";',['  return order;','  return saveOrder(order);'],'}'].concat(extraRows(false))
+}
+function updateDiffSize(){
+ const max=diff.classList.contains('maximized')
+ sizeDiff.innerHTML='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">'+(max?'<path d="M5 5V2H14V11H11"/><rect x="2" y="5" width="9" height="9"/>':'<rect x="2" y="2" width="12" height="12"/>')+'</svg>'+(max?'还原':'最大化')
+}
+function toggleDiffSize(){diff.classList.toggle('maximized');updateDiffSize();saveLayout(diff)}
+readLayout(diff,['--rail'],['maximized','fold'],'.diff')
+function setupDiffNav(a){
+ const railButton=document.getElementById('railButton'),grip=diff.querySelector('.grip'),rail=diff.querySelector('.fileRail')
+ function updateRail(){
+  const hidden=diff.classList.contains('fold')
+  railButton.textContent=hidden?'展开文件':'折叠文件'
+  railButton.setAttribute('aria-expanded',String(!hidden))
+ }
+ railButton.onclick=()=>{diff.classList.toggle('fold');updateRail();saveLayout(diff)}
+ updateRail()
+ const resize=w=>{diff.style.setProperty('--rail',Math.max(160,Math.min(w,diff.clientWidth*.4))+'px');saveLayout(diff)}
+ let start,width
+ grip.onpointerdown=e=>{if(e.button!==0)return;start=e.clientX;width=rail.offsetWidth;grip.setPointerCapture(e.pointerId);grip.classList.add('dragging')}
+ grip.onpointermove=e=>{if(grip.hasPointerCapture(e.pointerId))resize(width+e.clientX-start)}
+ grip.onlostpointercapture=()=>grip.classList.remove('dragging')
+ grip.ondblclick=()=>{diff.style.removeProperty('--rail');saveLayout(diff)}
+ grip.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();resize(rail.offsetWidth+(e.key==='ArrowRight'?16:-16))}}
+ const pane=diff.querySelector('#lines'),groups=[]
+ a.forEach((row,j)=>{if(Array.isArray(row)){if(!Array.isArray(a[j-1]))groups.push([]);groups.at(-1).push(pane.children[j])}})
+ let current=-1
+ function jump(n){
+  if(n<0||n>=groups.length)return
+  if(current>=0)groups[current].forEach(el=>el.classList.remove('target','firstChange','lastChange'))
+  current=n
+  const g=groups[n]
+  g.forEach(el=>el.classList.add('target'))
+  g[0].classList.add('firstChange');g.at(-1).classList.add('lastChange')
+  document.getElementById('position').textContent='差异 '+(n+1)+' / '+groups.length
+  prevChange.disabled=n===0;nextChange.disabled=n===groups.length-1
+  pane.scrollTop+=g[0].getBoundingClientRect().top-pane.getBoundingClientRect().top-Math.min(80,pane.clientHeight*.2)
+ }
+ prevChange.onclick=()=>jump(current-1)
+ nextChange.onclick=()=>jump(current+1)
+ groups.forEach((g,n)=>g.forEach(el=>el.addEventListener('click',()=>{if(!window.getSelection().toString())jump(n)})))
+ jump(0)
+}
+function extraRows(isExport){
+ return ['','export function groupByStatus(orders: Order[]) {','  const groups = new Map<string, Order[]>();','  for (const order of orders) {','    const rows = groups.get(order.status) ?? [];','    rows.push(order);','    groups.set(order.status, rows);','  }','  return groups;','}','','export function getTotal(orders: Order[]) {','  return orders.reduce(','    (sum, row) => sum + row.amount,','    0','  );','}','','export function findOrder(orders: Order[], id: string) {','  return orders.find(row => row.id === id);','}','','export function getSummary(orders: Order[]) {','  const groups = groupByStatus(orders);','  const paid = groups.get("paid") ?? [];','  const refunded = groups.get("refunded") ?? [];','  return {','    count: orders.length,','    paid: paid.length,','    refunded: refunded.length,',isExport?['    total: getTotal(paid) / 100,','    total: (getTotal(paid) / 100).toFixed(2),']:['    total: getTotal(orders),','    total: getTotal(paid),'],'  };','}']
+}
+function openDiff(i){
+ const r=previewCommit,file=r.files[i],a=mergeLines(r,file),counts=[0,0],nums=[0,0]
+ const html=a.map(row=>'<div class=pair>'+[0,1].map(k=>{
+  const changed=Array.isArray(row),s=changed?row[k]:row
+  if(s===null)return '<div class=blank></div>'
+  if(changed)counts[k]++
+  return '<div class="'+(changed?k?'plus':'minus':'')+'"><i>'+(++nums[k])+'</i><b>'+(changed?k?'+':'−':'')+'</b><span>'+esc(s)+'</span></div>'
+ }).join('')+'</div>').join('')
+ const rail=r.files.map((f,j)=>{
+  const path=f.slice(2),pos=path.lastIndexOf('/')+1
+  return '<button title="'+esc(path)+'" aria-pressed="'+(i===j)+'" class="'+(i===j?'selected':'')+'" onclick="openDiff('+j+')"><i class="'+({M:'blue',A:'green',D:'red',N:'blue'}[f[0]])+'">'+f[0]+'</i><span>'+esc(path.slice(pos))+'<small>'+(r.summary?esc(r.meta[j])+' · ':'')+esc(path.slice(0,pos)||'仓库根目录')+'</small></span></button>'
+ }).join('')
+ const focusRail=diff.querySelector('.fileRows')?.contains(document.activeElement)
+ diff.innerHTML='<div class=diffTitle><div><h3 title="'+esc(file.slice(2))+'">'+esc(file.slice(2))+'</h3><small>'+esc(r.project||projects[p])+'　·　'+r.id+'　'+esc(r.t)+(r.summary?' · '+esc(r.meta[i]):'')+'</small></div><button id=resetDiff onclick="resetViewer()">恢复默认布局</button><button id=railButton></button><button id=sizeDiff onclick="toggleDiffSize()"></button>'+B(r.exported?'返回导出详情':(r.history||r.diffs&&!r.summary)?'返回导入详情':modal.open?'返回预览':'返回工作区','diff.close()')+'</div><div class=diffBody><div class=fileRail><div class=bar><b>变更文件</b><small class=push>'+r.files.length+' 个文件</small></div><div class=fileRows>'+rail+'</div></div><div class=grip tabindex=0 role=separator aria-orientation=vertical aria-label="调整文件栏宽度" title="拖动调整文件栏宽度，双击重置"></div><div class=diffCode><div class=sides><div class=bar><b>'+(r.summary?'交接前':'修改前')+'</b><small>'+(file[0]==='A'?'文件不存在':r.summary?'基准版本':'父提交')+'</small><b class="red push">− '+counts[0]+'</b></div><div class=bar><b>'+(r.summary?'交接后':'修改后')+'</b><small>'+(file[0]==='D'?'文件已删除':r.summary?'最终版本':r.id)+'</small><b class="green push">+ '+counts[1]+'</b></div></div><div id=lines>'+html+'</div></div></div><div class="bar tools"><button class=jump id=prevChange>↑ 上一个差异</button><small id=position aria-live=polite></small><button class=jump id=nextChange>↓ 下一个差异</button><small class=push>文件 '+(i+1)+' / '+r.files.length+'</small><button '+(i?'':'disabled')+' onclick="openDiff('+(i-1)+')">上一个文件</button><button '+(i+1===r.files.length?'disabled':'')+' onclick="openDiff('+(i+1)+')">下一个文件</button></div>'
+ updateDiffSize()
+ presentWindow(diff)
+ diff.scrollTop=0;const active=diff.querySelector('.fileRows .selected');if(!diff.classList.contains("fold"))active.scrollIntoView({block:'nearest',inline:'nearest'});if(focusRail)active.focus();setupDiffNav(a)
+}
+function commitFiles(){
+ const f=['Order','Console','Cache'][p]||'App',dir='src/modules/'+f.toLowerCase()+'/'
+  const files=[['M src/'+f+'Service.ts','M src/'+f+'Types.ts','A tests/'+f+'.spec.ts'],['M '+dir+'api/validate.ts','A tests/'+f.toLowerCase()+'/validation.spec.ts'],['A tests/'+f.toLowerCase()+'/feature.spec.ts'],['M package.json','M docs/releases/2.4.md','D scripts/release-old.js']]
+ return files
+}
+let workspaceCommit
+function workspaceFiles(r){
+ const j=rows(0).findIndex(x=>x.id===r.id),groups=commitFiles()
+ const files=r.files||groups[j<0?b:j%groups.length]
+ workspaceCommit={...r,files}
+ const stats=files.map(file=>mergeLines(r,file).filter(Array.isArray)).map(lines=>[1,0].map(k=>lines.filter(pair=>pair[k]!==null).length))
+ const totals=[0,1].map(k=>stats.reduce((n,row)=>n+row[k],0))
+ return '<div><b>变更文件 · '+files.length+'</b>　　 <span class=green>+'+totals[0]+'</span>　<span class=red>−'+totals[1]+'</span>'+files.map((v,i)=>'<button class=workFile onclick="previewCommit=workspaceCommit;openDiff('+i+')"><b class="'+({M:'blue',D:'red',A:'green'}[v[0]])+'">'+v[0]+'</b><code>'+v.slice(2)+'</code><span class="push green">+'+stats[i][0]+'</span><span class=red>−'+stats[i][1]+'</span><span class=blue>对比 ›</span></button>').join('')+'</div>'
+}
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
+#modal:has(.mergePanel){width:min(880px,96vw);padding:0}
+.mergePanel{padding:24px}.mergePanel .bar,.mergeBox .bar{flex-wrap:wrap}
+.mergeBox{margin-top:14px;border:1px solid #edd09a;background:#fffaf0;padding:12px 16px;border-radius:9px}
+.mergeBox.ok{background:#effaf5;border-color:#a8ddca}
+.mergeBox progress{height:9px;width:150px;accent-color:#157d68}
+.mergeBox button,.mergePanel button{padding:7px 11px}
+.danger{color:#b42d36;border-color:#eab9be}
+.warnText{color:#99500a}
+.mergeBox small{display:block;margin-top:7px}
+.mergePanel .choices,.conflictSides{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.conflictSides>div{padding:13px;background:#f1f5fb;min-width:0;border-radius:7px}
+.conflictSides code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:10px;color:#233f67}
+.mergePanel .filePick{width:100%;justify-content:start;border:0;white-space:normal;text-align:left;overflow-wrap:anywhere}
+.mergePanel .filePick.selected{background:#e5edff}
+.mergePanel .filePick em{white-space:nowrap}
+.mergePanel .notice{background:#f3f0fd;padding:11px;color:#544582;line-height:1.6;margin:14px 0;border-radius:6px}
+.mergePanel textarea{width:100%;font:14px/1.6 Consolas,monospace;padding:10px;border:1px solid #bacade;border-radius:6px;margin-top:8px}
+.mergePanel hr{margin:14px 0}
+#paths .conflictSides{grid-template-columns:1fr}
+#paths .conflictSides small{margin:0}
+#paths .conflictSides code{margin-top:6px}
+#changesList button code{overflow-wrap:anywhere;color:inherit}
+#modal .compare .conflictTab{color:#ad451a}
+#modal .compare .conflictTab.active{background:#fff1dd;border-color:#efb972}
+#modal .compare .note{max-width:100%}
+@media(max-width:700px){.conflictSides{grid-template-columns:1fr}}
+</style>
+<script>
+const mergeJobs=new Map()
+function job(index=heads[p]){return desk?null:mergeJobs.get(caseKey(index,currentMode(index)))}
+function running(){return job()?.phase==='active'}
+function guardMerge(){
+ if(!running())return false
+ pop('当前项目正在合并','请先完成或中止当前合并，再执行此操作。','查看合并进度','modal.close();choose(p,heads[p])')
+ return true
+}
+function conflictData(){
+ const root='src/modules/'+(['orders','console','cache'][p]||'app')+'/'
+ return [
+ {path:root+'services/'+(['orders','console','cache'][p]||'app')+'.ts',type:'双方修改',local:'amount: row.amount / 100,',remote:'amount: (row.amount / 100).toFixed(2),'},
+ {path:root+'api/validate.ts',type:'双方修改',local:'return Boolean(input.id);',remote:'return input.start <= input.end;'},
+ {path:root+'legacy/adapter.ts',type:'服务端删除 · 本地修改',local:'export { adapt } from "./compat";',remote:'文件已删除'}]
+}
+function sides(f){
+ return '<div class=conflictSides><div><small>'+(desk?'服务端 · 当前':'服务端 · 传入')+'</small><code>'+esc(f.remote)+'</code></div><div><small>'+(desk?'客户端 · 传入':'客户端 · 当前')+'</small><code>'+esc(f.local)+'</code></div></div>'
+}
+function conflictPreview(i){
+ const files=conflictData(),f=files[i]
+ changesList.innerHTML=files.map((v,j)=>B('<code>'+v.path+'</code><small class=warnText>'+v.type+'</small>','compareList(2,'+j+')',j===i?'selected':'')).join('')
+ paths.innerHTML='<div class=bar><b>冲突片段</b><em class=tag>'+f.type+'</em></div>'+sides(f)+'<small>预检查 · 尚未写入目标分支</small>'
+ packageFiles(changesList,incoming,false)
+}
+function saveSnapshot(start){
+ const key=caseKey(b,previewMode)
+ demoModes[modeKey()]=previewMode
+ const j=snapshotPlan()
+ mergeJobs.set(key,j)
+ modal.close();logs.unshift('导入服务端快照 · '+j.branch);captureImport(j.remote,j.local.at(-1)?.parent||j.base,j.base,'服务端快照',({ff:'可直接快进',auto:'可自动合并',conflict:'存在 3 个冲突'})[j.mode]);go(0)
+ if(start)confirmStart()
+}
+function confirmStart(){
+ const j=job(b)
+ if(!j||j.phase!=='snapshot')return
+ if(b!==heads[p])return pop('请先切换分支','快照已保留，请先检出 '+j.branch+'，再从工作区开始合并。')
+ if(j.mode==='ff'||j.mode==='auto')return confirmClean(j)
+ pop('确认开始合并',projects[p]+' / '+j.branch+'　<code>'+j.base+' ← '+j.tip+'</code><br>模拟检查通过，工作区和暂存区干净。<br>合并后将有 3 个冲突文件。处理期间暂停本项目的分支切换和交接。<br><small>请自行打开 VS2026，在“Git 更改”中解决冲突。GitBridge 不会启动外部程序。</small>','开始合并','startMerge()')
+}
+function startMerge(){
+ const j=job()
+ if(!j||j.phase!=='snapshot'||b!==heads[p])return
+ Object.assign(j,{phase:'active',drafts:{},focus:0,choices:{},seen:[],submitted:false,checked:''})
+ logs.unshift('开始合并 · '+j.branch);modal.close();render()
+}
+function mergeBanner(){if(desk)return returnBanner();
+ const j=running()?job():job(b)
+ if(!j)return ''
+ if(j.mode==='ff'||j.mode==='auto'){
+  const fast=j.mode==='ff'
+  if(j.phase==='snapshot')return '<div class="mergeBox ok"><div class=bar><b>'+j.branch+' · 快照已导入</b><code>'+j.tip+'</code><span>'+(fast?'可直接快进':'双方均有提交 · 无冲突')+'</span>'+B(fast?'快进更新':'自动合并','confirmStart()','push primary')+'</div></div>'
+  return '<div class="mergeBox ok"><div class=bar><b class=green>'+j.branch+' · '+(fast?'快进完成':'自动合并完成')+'</b><code>'+(fast?j.tip:j.commit.id)+'</code><span>'+(fast?'已接收 3 条提交 · 与服务端一致，无待交接提交':j.count+' 条提交待交接 · 无需手动处理')+'</span>'+B(fast?'查看最新提交':'查看合并提交','choose(p,b)','push')+'</div></div>'
+ }
+ if(j.phase==='snapshot')return '<div class=mergeBox><div class=bar><b class=warnText>'+j.branch+' · 已保留快照 '+j.tip+'</b><span>3 个冲突待处理</span>'+B('准备合并','confirmStart()','push primary')+'</div></div>'
+ if(j.phase==='done')return '<div class="mergeBox ok"><div class=bar><b class=green>合并已完成 · '+j.branch+'</b><code>'+j.commit.id+'</code><span>'+j.count+' 条提交待交接</span>'+B('查看合并提交','choose(p,b)','push')+'</div></div>'
+ const n=j.seen.length
+ return '<div class=mergeBox><div class=bar><b class=warnText>'+j.branch+' · '+(n===3?'等待合并提交':'正在合并')+'</b><progress max=3 value='+n+'></progress><b>已解决 '+n+' / 3</b>'+B('查看冲突文件','showVS(-1)','push')+B('刷新状态','refreshMerge()','primary')+B('中止合并','abortAsk()','danger')+'</div><small>服务端 '+j.tip+' → 客户端 '+j.base+'　·　'+(n===3?'冲突已解决，请自行在 VS2026 中提交合并结果。':'请手动打开 VS2026，在“Git 更改”中解决冲突后刷新状态。')+(j.checked?'　上次刷新 '+j.checked:'')+'</small></div>'
+}
+function showVS(i){
+ const j=job()
+ if(!running())return
+ const overview=i===-1
+ if(i===undefined)i=Object.keys(j.choices).length===j.files.length?0:(Number.isInteger(j.focus)&&!(j.focus in j.choices)?j.focus:Math.max(0,j.files.findIndex((_,k)=>!(k in j.choices))))
+ if(!overview){j.focus=i;saveDemo()}
+ const f=j.files[i],n=Object.keys(j.choices).length
+ const list=j.files.map((v,k)=>B('<code>'+v.path+'</code><em class="push '+(k in j.choices?'':'tag')+'">'+(k in j.choices?'已解决':v.type)+'</em>','showVS('+k+')','filePick '+(i===k?'selected':''))).join('')
+ modal.innerHTML='<div class=mergePanel><div class=bar><h2>'+(overview?'冲突文件':'演示工具 · 模拟外部处理')+'</h2><em class=tag>'+j.branch+'</em><small class=push>'+projects[p]+'　已解决 '+n+' / 3</small></div><div class=notice>'+(j.submitted?'已模拟提交。返回工作区刷新状态，核对合并结果。':overview?'请自行打开 VS2026 处理冲突。原型测试时，可使用工作区底部的“模拟外部处理”。':'仅模拟外部操作，不连接 VS2026。草稿自动保存在此浏览器，请勿输入真实项目代码。')+'</div>'+list+
+ (overview||j.submitted?'':'<hr><div class=bar><b>'+f.path+'</b><em class="tag push">'+f.type+'</em></div>'+sides(f)+'<div class=bar>'+B(i===2?'接受删除':'采用服务端','pickVersion('+i+',true)')+B('保留客户端','pickVersion('+i+',false)')+'<small class=push>合并结果可编辑</small></div><textarea id=resolution rows=2 placeholder="选择上方版本，或输入合并后的代码">'+esc(j.drafts[i]??j.choices[i]??'')+'</textarea>')+
+ '<hr><div class=bar>'+B('返回工作区','modal.close()')+(overview||j.submitted?'':B('接受合并','resolveOne('+i+')','push'))+(n===3&&!overview&&!j.submitted?B('提交合并结果','submitDemo()','primary'):'')+'</div></div>'
+ if(overview)modal.querySelectorAll('.filePick').forEach(btn=>btn.disabled=true)
+ else if(!j.submitted)modal.querySelector('textarea').addEventListener('input',()=>recordDraft(i))
+ presentWindow(modal)
+}
+function pickVersion(i,remote){const f=job().files[i];resolution.value=remote?f.remote:f.local;resolution.setCustomValidity('');recordDraft(i)}
+function resolveOne(i){
+ if(!resolution.value.trim()){resolution.setCustomValidity('请先选择版本或输入合并结果');resolution.oninput=()=>resolution.setCustomValidity('');resolution.reportValidity();return}
+ job().choices[i]=resolution.value;saveDemo();showVS(Object.keys(job().choices).length===3?-1:undefined)
+}
+function submitDemo(){job().submitted=true;modal.close();refreshMerge()}
+function refreshMerge(){
+ const j=job()
+ if(!running())return
+ j.seen=Object.keys(j.choices);j.checked=new Date().toLocaleTimeString('zh-CN',{hour12:false})
+ if(j.submitted){
+  j.count=pending()+1
+  j.commit={id:'e72b'+(0x301+p*4+heads[p]).toString(16),author:'我',date:'刚刚',t:'合并服务端 '+j.branch+' · '+j.tip,files:j.files.map((f,k)=>(j.choices[k]==='文件已删除'?'D ':'M ')+f.path),merge:j}
+  j.phase='done';logs.unshift('完成合并 · '+j.commit.id);choose(p,heads[p]);return
+ }
+ render()
+}
+function abortAsk(){
+ if(job().submitted){refreshMerge();return}
+ pop('中止合并？','将恢复至合并前的 '+job().branch+' @ '+job().base+'。<br>本次冲突处理结果会丢失，已导入的快照和原有提交会保留。','确认中止','abortDemo()')
+}
+function abortDemo(){Object.assign(job(),{phase:'snapshot',drafts:{},focus:0,seen:[],choices:{}});logs.unshift('已中止合并');modal.close();choose(p,heads[p])}
+function mergeLines(r,file){
+ if(!r.diffs&&!r.merge&&file.endsWith('/validate.ts')&&r.files?.some(f=>f.includes('Service.ts')||f.includes('/services/'))){
+ const rows=sampleDiff(file)
+ return rows.map(row=>Array.isArray(row)?row[1]:row).flatMap(line=>line==='  return Boolean(input.id);'?[[null,'  if (!input.id?.trim()) return false;'],[line,'  return true;']]:[line])
+ }
+ if(r.diffs)return r.diffs[r.files.indexOf(file)];if(!r.merge)return sampleDiff(file)
+ const j=r.merge,k=j.files.findIndex(f=>f.path===file.slice(2)),f=j.files[k]
+ return [[f.local,file[0]==='D'?null:j.choices[k]]]
+}
+</script>
+
+<style>
+#bridgeFooter button{padding:3px 9px;font-size:12px;color:#234f97}
+#bridgeFooter #resetDemo{color:#89411d}
+#bridgeFooter{height:auto;min-height:32px;flex-wrap:wrap}
+#demoWarning{position:fixed;bottom:42px;right:16px;z-index:90;background:#fff1db;padding:12px;border:1px solid #deb367;border-radius:8px}
+.mergePanel .filePick:disabled{opacity:1;cursor:default;filter:none;background:white;color:inherit}
+</style>
+<style>
+.scenarios{display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:#f2f5fb;border-radius:8px;padding:7px 10px;margin-top:14px}
+.scenarios b{margin-right:6px;font-size:13px;color:#51617a}
+.scenarios button{background:transparent;border:1px solid transparent;padding:6px 12px;font-size:13px}
+.scenarios button[aria-pressed=true]{background:white;border-color:#b2caff;color:#144eb5;font-weight:600;box-shadow:0 1px 3px #164eac12}
+.scenarios button:hover{background:#e4edff}
+.scenarios small{font-size:12px;margin-left:auto}
+#modal .compare:has(.scenarios) .ends{margin:12px 0}
+#modal .compare:has(.scenarios) .inspect{margin:12px 0}
+#modal .compare:has(.scenarios) .note{padding:8px 10px}
+@media(max-height:760px){#modal .compare:has(.scenarios){padding:14px 18px}#modal .compare:has(.scenarios) .ends>div{padding:9px 13px}#modal .compare:has(.scenarios) .ends code{margin:5px 0}}
+</style>
+<script>
+const modes=['ff','auto','conflict'],modeNames=['直接快进','自动合并','手动解决冲突']
+let demoModes={},previewMode='conflict'
+function modeKey(k=b){return p+'/'+k}
+function currentMode(k=b){return demoModes[modeKey(k)]||'conflict'}
+function caseKey(k,mode){return modeKey(k)+(mode==='conflict'?'':'/'+mode)}
+function runPreview(mode){
+ previewMode=mode
+ receive(true)
+}
+function scenarioBar(){
+ const view=modal.querySelector('.compare'),previous=mergeJobs.get(caseKey(b,previewMode))
+ view.firstElementChild.insertAdjacentHTML('afterend','<div class=scenarios><b>演示场景</b>'+modes.map((m,i)=>'<button aria-pressed="'+(m===previewMode)+'" onclick="runPreview(\''+m+'\')">'+(i+1)+'　'+modeNames[i]+'</button>').join('')+'<small>各场景独立保存进度</small></div>')
+ const foot=view.lastElementChild
+ if(previous?.phase==='active'){
+  foot.innerHTML='<small class=warnText>此场景有未完成的合并，进度已保留。</small>'+B('取消','modal.close()','push')+B('继续处理','resumeScenario()','primary')
+ }else if(previewMode!=='conflict'){
+  const fast=previewMode==='ff'
+  foot.innerHTML='<small class=note>'+(fast?'本地没有独有提交，直接前移分支，不生成合并提交。':'双方都有新提交，未发现冲突。合并后将生成 1 条合并提交。')+'</small>'+B('取消','modal.close()','push')+B('仅导入快照','saveSnapshot(false)')+B(fast?'导入并快进':'导入并自动合并','saveSnapshot(true)','primary')
+ }
+ if(previous?.phase==='done'){
+  view.querySelector('.scenarios small').textContent='此场景已完成 · 再次导入可重演'
+ }
+}
+function resumeScenario(){
+ demoModes[modeKey()]=previewMode;modal.close();choose(p,b)
+}
+function snapshotPlan(){
+ return {mode:previewMode,phase:'snapshot',branch:branches()[b],tip:incoming[0].id,base:baseRows(b)[0].id,files:conflictData(),choices:{},seen:[],remote:incoming,local:localOnly}
+}
+function confirmClean(j){
+ const fast=j.mode==='ff'
+ pop(fast?'确认快进更新':'确认自动合并',projects[p]+' / '+j.branch+'<br>客户端 <code>'+j.base+'</code>　服务端 <code>'+j.tip+'</code><br>模拟检查通过，工作区和暂存区干净。<br>'+(fast?'将分支前移至服务端版本，接收 '+j.remote.length+' 条提交，不生成合并提交。':'保留本地 '+j.local.length+' 条提交，合入服务端 '+j.remote.length+' 条提交，并生成 1 条合并提交。无需手动解决冲突。')+'<br><small>取消后保留已导入的快照。</small>',fast?'确认快进':'确认自动合并并提交','finishClean()')
+}
+function finishClean(){
+ const j=job(b)
+ if(!j||j.phase!=='snapshot'||heads[p]!==b)return
+ const fast=j.mode==='ff'
+ j.phase='done';j.count=fast?0:j.local.length+1
+ if(!fast)j.commit={id:(0xd82b301+p*4+b).toString(16),author:'我',date:'刚刚',t:'自动合并服务端 '+j.branch+' · '+j.tip,files:[...new Set(j.remote.flatMap(v=>v.files))],parents:[j.base,j.tip]}
+ logs.unshift((fast?'已快进至 '+j.tip:'已自动合并 · '+j.commit.id)+' · '+j.branch)
+ modal.close();choose(p,b)
+}
+function scenarioRows(index){if(desk)return serverRows(index);
+ const a=baseRows(index),j=job(index)
+ if(!j)return a
+ if(j.phase!=='done')return j.local?.length?[...j.local,...a.slice(j.local.length)]:a
+ if(j.mode==='ff')return [...j.remote,...a]
+ if(j.remote&&j.local)return [j.commit,...j.local,...j.remote,...a.slice(j.local.length)]
+ return [j.commit,...a]
+}
+</script>
+
+<style>
+#modal .serverView .note{max-width:58%;line-height:1.5}
+.serverView .ends>div{padding:12px 15px}
+.serverView .outcome{font-size:13px;color:#775116;background:#fff4dc;border-radius:6px;padding:8px 12px;margin-bottom:12px}
+.serverView .outcome.safe{color:#11664f;background:#e8f7ef}
+.serverView .outcome code{color:inherit}
+.serverView .ends code{margin:5px 0}
+.serverView .ends{margin:12px 0}
+.serverView .inspect{margin:12px 0}
+.serverView .bar{flex-wrap:wrap}
+.serverView .bar button{padding:8px 10px}
+@media(max-width:940px){#modal .serverView .note{max-width:100%}}
+</style>
+<script>
+let serverModes={},serverTasks={},returnDraft
+const serverLabels=['直接快进','服务端有新提交','双方存在冲突']
+function serverJob(k=b){
+ const key=modeKey(k)
+ return desk&&serverTasks[key+'/'+serverModes[key]]
+}
+function serverRows(k){
+ const t=serverJob(k),a=baseRows(k)
+ if(!t)return a
+ return [...(t.phase==='written'||t.phase==='receipt'?t.client:[]),...t.server,...a]
+}
+function newReturn(m){
+ const a=baseRows(b),base=a[0].id,files=commitFiles(),cf=conflictData()
+ const commit=(id,t,author,date,paths,parent)=>({id:(id+p*131+b*9).toString(16),t,author,date,files:paths,parent})
+ const c1=commit(0xc9d1be2,'补充请求参数校验','林辰','12-22 16:26',files[1],base)
+ const c2=commit(0xcac231e,'修复重复请求的状态处理','林辰','12-22 16:54',files[0],c1.id)
+ const s1=commit(0xb431ad2,'更新版本说明与构建配置','许宁','12-22 17:25',files[3],base)
+ const s2=commit(0xb51ea9f,'补充分支集成测试','陈远','12-22 17:46',files[2],s1.id)
+ if(m===2){
+  c1.files=['M '+cf[1].path,'M '+cf[2].path];c2.files=['M '+cf[0].path]
+  s1.t='校验导出日期范围并移除旧适配器';s1.files=['M '+cf[1].path,'D '+cf[2].path]
+  s2.t='调整金额输出精度';s2.files=['M '+cf[0].path]
+ }
+ return {m,base,branch:branches()[b],client:[c2,c1],server:m?[s2,s1]:[],phase:'preview'}
+}
+function serverPreview(m=serverModes[modeKey()]??0,step='import',replay=false){
+ const old=!replay&&serverTasks[modeKey()+'/'+m]
+ const t=returnDraft=old||newReturn(m),fast=t.base===(t.server[0]?.id||baseRows(b)[0].id),risk=!fast&&m===2
+ const target=t.server[0]||baseRows(b)[0],tip=t.client[0],br=t.branch
+ const review=step==='review',back=step==='back',done=['written','receipt'].includes(t.phase)
+ incoming=back?t.server:t.client;localOnly=back?t.client:t.server
+ const title=review?'复核回交':back?'导出服务端增量':'回交包导入预览'
+ const scenarios=step==='import'?'<div class=scenarios><b>演示场景</b>'+serverLabels.map((v,i)=>'<button aria-pressed="'+(m===i)+'" onclick="serverPreview('+i+')">'+(i+1)+'　'+v+'</button>').join('')+'<small>服务端 · 独立保存进度</small></div>':''
+ const left='<div><b class=blue>客户端 · 回交包</b><code>'+br+' @ '+tip.id+'</code>'+tip.t+'</div>'
+ const right='<div><b>服务端 · 目标分支</b><code>'+br+' @ '+(done?tip:target).id+'</code>'+(done?tip:target).t+'</div>'
+ const relation=t.stale?'复核期间目标新增 2 条提交，原确认已失效。请发回增量，等待客户端合并后重新回交。':done?'目标已包含本次回交，无需重复写入。':fast?'目标未变化，可在复核后快进写入。':risk?'双方修改存在 3 个冲突。服务端保留当前分支，请在客户端手动合并后重新回交。':'服务端在回交包导出后新增 2 条提交。预检查无冲突，客户端可自动合并后重新回交。'
+ if(fast&&!back)localOnly=[];const tabs=back?B('待发增量  '+incoming.length,'compareList(0)')+B('客户端独有  '+localOnly.length,'compareList(1)'):B('回交提交  '+incoming.length,'compareList(0)')+B('服务端新增  '+localOnly.length,'compareList(1)')
+ let note='',actions=B('取消','modal.close()','push')
+ if(done){
+  note=t.phase==='receipt'?'已生成回执，请手动转交客户端。':'本地测试裸库已快进，等待导出回执。'
+  actions+=B('重新演示','serverPreview('+m+',undefined,true)')+B('查看工作区','storeServer(returnDraft)','primary')
+ }else if(review){
+  note='仅更新本地测试裸库 '+br+'，不写入公司网络。'
+  actions+=(t.server.length?'':B('模拟复核时目标更新','simulateDrift()'))+B('确认快进写入','writeReturn()','primary')
+ }else if(back){
+  note='仅发送服务端新增的 2 条提交和回交状态，不包含客户端代码。'
+  actions+=B('生成增量包','makeDelta()','primary')
+ }else if(t.phase==='sent'){
+  note='增量包已生成。请手动转交，等待客户端重新回交。'
+  actions+=B('模拟收到新回交包','simulateRetry()','primary')
+ }else{
+  note=fast?'导入后仅登记回交，写入前需单独复核。':'当前回交无法快进，禁止写入服务端。'
+  if(!old)actions+=B('仅导入','storeServer(returnDraft)')
+  actions+=B(fast?(old?'复核回交':'导入并复核'):(old?'导出服务端增量':'导入并准备发回增量'),'stageReturn()','primary')
+ }
+ modal.innerHTML='<div class="compare serverView"><div class=bar><h2>'+title+'</h2><em>'+(back?'增量包 · .gbx':'签名验证通过')+'</em><small class=push>'+projects[p]+' · '+br+'</small></div>'+scenarios+'<div class=ends>'+(back?right+left:left+right)+'</div><div class="outcome '+(fast?'safe':'')+'">回交基线 <code>'+t.base+'</code>　·　'+relation+'</div><div class=bar>'+tabs+(risk?B('冲突文件  3','compareList(2)','conflictTab'):'')+'<em class="push '+(fast?'':'tag')+'">'+(done?'已写入':fast?'可快进':risk?'分叉 · 有冲突':'分叉 · 无冲突')+'</em></div><div class=inspect><div id=changesList></div><div id=paths></div></div><div class=bar><small class=note>'+note+'</small>'+actions+'</div></div>'
+ compareList(risk&&!back?2:0);openPreview(back?'export':'import')
+}
+function storeServer(t,next){
+ const key=modeKey()
+ if(t.phase==='preview'){t.phase=t.server.length?'blocked':'review';logs.unshift('导入回交包 · '+t.branch+' · '+t.client[0].id);captureImport(t.client,t.base,t.server[0]?.id||t.base,'客户端回交',t.m===0?'等待快进复核':t.m===1?'目标已更新':'存在 3 个冲突')}
+ serverModes[key]=t.m;serverTasks[key+'/'+t.m]=t
+ modal.close();choose(p,b)
+ if(next)serverPreview(t.m,next)
+}
+function stageReturn(){storeServer(returnDraft,returnDraft.server[0]?.id&&returnDraft.server[0].id!==returnDraft.base?'back':'review')}
+function simulateDrift(){
+ const t=returnDraft
+ t.stale=true;if(t.server.length){t.server=[{...t.server[0],id:'fe12a78',t:'复核期间再次更新目标',parent:t.server[0].id},...t.server]}else t.server=newReturn(1).server;t.phase='blocked'
+ logs.unshift('复核失效 · 目标分支已更新')
+ storeServer(t,'import')
+}
+function writeReturn(){
+ const t=returnDraft
+ if(t.phase!=='review'||serverRows(b)[0].id!==t.base||t.branch!==branches()[b])return serverPreview(t.m)
+ t.phase='written';logs.unshift('本地测试裸库快进 · '+t.client[0].id);storeServer(t)
+}
+function makeDelta(){
+ const t=returnDraft
+ if(t.phase!=='blocked')return
+ t.phase='sent';captureExport(t.server,[t.branch],'服务端增量');packs.unshift(projects[p]+' · '+t.branch+' · 服务端增量 · '+t.server[0].id)
+ logs.unshift('已生成服务端增量包 · '+t.branch);storeServer(t)
+}
+function simulateRetry(){
+ const t=returnDraft
+ if(t.phase!=='sent')return
+ const first=t.client[0],target=t.server[0]
+ t.stale=false;t.base=target.id;t.phase='review'
+ t.client.unshift({id:(0xeb901a2+p*132+b*11+t.m).toString(16),t:t.m===2?'客户端已解决冲突并合并服务端版本':'客户端自动合并服务端新提交',date:'12-22 18:30',author:'林辰',parents:[first.id,target.id],files:first.files})
+ logs.unshift('模拟收到重新回交包 · '+t.branch);captureImport(t.client,t.base,target.id,'重新回交','等待快进复核')
+ storeServer(t,'review')
+}
+function sendReceipt(){
+ const t=serverJob()
+ pop('导出快进回执',projects[p]+' / '+t.branch+'<br>已写入 <code>'+t.client[0].id+'</code><br>仅生成结果回执，不重复发送代码。','生成回执','makeReceipt()')
+}
+function makeReceipt(){
+ const t=serverJob()
+ t.phase='receipt';captureExport([],[t.branch],'快进回执',t.client[0].id);packs.unshift(projects[p]+' · '+t.branch+' · 快进回执 '+t.client[0].id);logs.unshift('已生成回执 · '+t.branch);storeServer(t)
+}
+function returnBanner(){
+ const t=serverJob()
+ if(!t)return '<div class="bar sync"><b>客户端 → 服务端</b><span>'+branches()[b]+'</span><small>等待导入客户端回交包</small>'+B('演示回交','receive()','push')+'</div>'
+ const [status,note,label,action]={
+ review:['待复核','确认目标后仅允许快进写入','复核回交','serverPreview('+t.m+',&quot;review&quot;)'],
+ blocked:['写入已阻止',t.m===2?'3 个冲突 · 请在客户端手动合并':'目标已更新 · 客户端可自动合并','导出服务端增量','serverPreview('+t.m+',&quot;back&quot;)'],
+ sent:['等待重新回交','已生成增量包，请手动转交客户端','模拟收到新回交包','retryCurrent()'],
+ written:['快进完成','已更新到 '+t.client[0].id+' · 仅本地测试裸库','导出回执','sendReceipt()'],
+ receipt:['已生成回执','请手动转交客户端，尚未确认送达','查看发件箱','go(1)']
+ }[t.phase]
+ return '<div class="mergeBox '+(['written','receipt'].includes(t.phase)?'ok':'')+'"><div class=bar><b>'+t.branch+' · '+status+'</b><span>'+note+'</span>'+B(label,action,'push primary')+'</div></div>'
+}
+function retryCurrent(){returnDraft=serverJob();simulateRetry()}
+</script>
+
+<style>
+#work .logTools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.logTools .active{background:#eaf2ff;border-color:#adc9fa;color:#1955bc;font-weight:600}
+.logTools select{background:white;border:1px solid #d5deea;border-radius:7px;padding:8px;color:inherit}
+.importRow{display:flex;gap:18px;align-items:center;border-bottom:1px solid var(--line);padding:16px 0;flex-wrap:wrap}
+.importRow .summary{flex:1;min-width:220px;overflow-wrap:anywhere}
+.importRow small{display:block;margin-top:6px}
+.importRow time{font:13px Consolas;color:#576b88}
+.importRow time span{display:block;margin-top:4px}
+.importRow button{color:#1f5ac3}
+#modal .archiveView .ends{margin:14px 0}
+.archiveView .ends>div{padding:12px}
+.archiveView .inspect{margin:12px 0}
+.archiveView .inspect .path code{font-size:13px}
+.archiveView .inspect .path span{white-space:nowrap}
+.archiveView .inspect .path small{white-space:nowrap;margin:0}
+.archiveView .historyMeta{margin-top:10px;color:#63748b;font-size:13px}
+.archiveView .historyMeta code{font-size:13px}
+</style>
+<script>
+let imports=[],logScope='imports',logRole='',archiveEntry
+function captureImport(commits,baseline,target,kind,status){
+ const batch='GBX-'+String(imports.length+1).padStart(4,'0')
+ const entry={batch,log:logs.length,project:projects[p],branch:branches()[b],kind,status,baseline,target,role:desk?'服务端':'客户端',time:Date.now(),
+ commits:commits.map(r=>({id:r.id,t:r.t,author:r.author,date:r.date,files:[...r.files],project:projects[p],diffs:r.files.map(file=>mergeLines(r,file))}))}
+ entry.total=new Set(entry.commits.flatMap(r=>r.files.map(f=>f.slice(2)))).size
+ imports.unshift(entry)
+}
+let exportsLog=[],exportPreview=[]
+function captureExport(items,branches,kind,receiptId=''){
+ const commits=items.map(r=>({id:r.id,t:r.t,author:r.author,date:r.date,branch:r.branch||branches[0],project:projects[p],exported:true,files:[...r.files],diffs:r.files.map(f=>mergeLines(r,f))}))
+ exportsLog.unshift({out:true,batch:'OUT-'+String(exportsLog.length+1).padStart(4,'0'),log:logs.length+1,pack:packs.length+1,project:projects[p],branch:branches.join(', '),role:desk?'服务端':'客户端',kind,status:'已生成 · 未确认送达',time:Date.now(),total:new Set(commits.flatMap(c=>c.files.map(f=>JSON.stringify([c.branch,f.slice(2)])))).size,commits,receiptId})
+}
+function packItem(item,label,i){
+ const entry=exportsLog.find(e=>e.pack===packs.length-i)
+ return entry?item(label+'　<small>'+entry.batch+'</small>','查看详情','openExport('+exportsLog.indexOf(entry)+')'):item(label,'查看',"pop('旧版交接包','此记录未保存导出时的提交和文件明细。')")
+}
+function direction(r){return (r.role==='客户端')===!!r.out?'客户端 → 服务端':'服务端 → 客户端'}
+function historyPage(out=false){logScope=out?'exports':'imports';logRole='';go(2)}
+function logTools(){
+ return '<div class=logTools>'+B('导入历史 · '+imports.length,"setScope(0)")+B('导出历史 · '+exportsLog.length,'setScope(1)')+B('全部操作','setScope(2)')+'<select id=roleFilter onchange="logRole=this.value;filterLog(logQuery.value)"><option value=""></option><option>客户端</option><option>服务端</option></select><input id=logQuery class=push type=search style="width:min(100%,310px)" placeholder="搜索编号、项目、分支、提交或路径" oninput="filterLog(this.value)"></div><div id=records></div>'
+}
+function setScope(i){logScope=['imports','exports','all'][i];logRole='';filterLog(logQuery.value)}
+function filterLog(v){
+ const only=logScope!=='all',out=logScope==='exports',term=v.toLowerCase().trim(),match=s=>s.toLowerCase().includes(term)
+ document.querySelectorAll('.logTools button').forEach((e,i)=>e.classList.toggle('active',i===(only?out?1:0:2)))
+ roleFilter.hidden=!only;roleFilter.options[0].textContent=out?'所有发送端':'所有接收端';roleFilter.setAttribute('aria-label',roleFilter.options[0].textContent);roleFilter.value=logRole
+ const lookup=new Map([...imports,...exportsLog].map(r=>[r.log,r]))
+ records.innerHTML=logs.map((label,i)=>{
+ const r=lookup.get(logs.length-i)
+ if(!r)return only||!match(label)?'':'<div class=item><em>完成</em>　　 '+esc(label)+(/^(导入服务端快照|导入回交包|模拟收到重新回交包|导出交接包|已模拟生成交接包|已生成服务端增量包|已生成回执)/.test(label)?'　<small>旧记录未保存明细</small>':'')+'</div>'
+ if(only&&(!!r.out!==out||logRole&&r.role!==logRole))return ''
+ const stamp=new Date(r.time).toLocaleString('sv-SE')
+ if(!match([label,stamp,r.project,r.branch,r.role,r.batch,r.kind,r.status,r.receiptId,...r.commits.flatMap(c=>[c.id,c.t,c.author,...c.files])].join(' ')))return ''
+ const action=r.out?'openExport('+exportsLog.indexOf(r)+')':'openImport('+imports.indexOf(r)+')'
+ const sub=r.out?(r.receiptId?'确认版本　'+r.receiptId:'发送端　'+r.role):'最新提交　'+r.commits[0].id
+ return '<div class=importRow><time>'+stamp.slice(0,10)+'<span>'+stamp.slice(11)+'</span></time><div class=summary><b>'+esc(r.project)+'　/　'+esc(r.branch)+'</b>　<em>'+r.kind+'</em><small>'+r.batch+'　·　'+direction(r)+'　·　'+r.status+'</small></div><div>'+r.commits.length+' 条提交　·　'+r.total+' 个文件<small>'+sub+'</small></div>'+B('查看详情',action)+'</div>'
+ }).join('')||'<div class=item>'+(only&&!(out?exportsLog:imports).length?(out?'生成交接包后，可在此查看每次导出的提交和文件。':'确认导入交接包后，可在此查看提交和文件。')+'旧版记录请见「全部操作」。':'未找到匹配的记录。')+'</div>'
+}
+function openExport(index){
+ const e=archiveEntry=exportsLog[index],stamp=new Date(e.time).toLocaleString('sv-SE')
+ if(!e.commits.length)return pop('导出详情 · '+e.kind,e.batch+'　·　'+stamp+'<br>'+esc(e.project)+' / '+esc(e.branch)+'　·　'+direction(e)+'<br>确认版本　<code>'+e.receiptId+'</code><br>仅包含状态回执，没有提交或变更文件。<br>'+e.status)
+ modal.innerHTML='<div class="compare archiveView"><div class=bar><h2>导出详情</h2><em>只读</em><small class=push>'+e.batch+'　·　'+stamp+'</small></div><div class=historyMeta>'+esc(e.project)+'　·　'+e.kind+'　·　'+direction(e)+'</div><div class=ends><div><b>本次导出</b><code>'+esc(e.branch)+'</code>'+e.commits.length+' 条提交　·　'+e.total+' 个文件（去重）</div><div><b>交接状态</b><code>已生成 .gbx</code>导出时尚未收到对端回执</div></div><div class=bar><b>包内提交</b><small class=push>按导出时的分支和提交展示</small></div><div class=inspect><div id=archiveList></div><div id=paths></div></div><div class=bar><small>点击文件查看交接包或单次提交的对比。</small>'+B('关闭','modal.close()','push')+'</div></div>'
+ selectArchived(0);archiveList.firstElementChild.click();openPreview('exportArchive')
+}
+
+function openImport(index){
+ const e=archiveEntry=imports[index],timestamp=new Date(e.time).toLocaleString('sv-SE')
+ modal.innerHTML='<div class="compare archiveView"><div class=bar><h2>导入详情</h2><em>只读</em><small class=push>'+e.batch+'　·　'+timestamp+'</small></div><div class=historyMeta>'+esc(e.project)+'　/　'+esc(e.branch)+'　·　'+e.kind+'　·　'+(e.role==='客户端'?'服务端 → 客户端':'客户端 → 服务端')+'</div><div class=ends><div><b>本次导入</b><code>'+e.commits[0].id+'</code>'+e.commits.length+' 条提交　·　'+e.total+' 个文件（去重）</div><div><b>导入时的'+e.role+'分支</b><code>'+e.target+'</code>'+e.status+'</div></div><div class=bar><b>包内提交</b><small class=push>共同基线　<code>'+e.baseline+'</code></small></div><div class=inspect><div id=archiveList></div><div id=paths></div></div><div class=bar><small>按导入时的记录展示，点击文件查看交接包或单次提交的差异。</small>'+B('关闭','modal.close()','push')+'</div></div>'
+ selectArchived(0);archiveList.firstElementChild.click();openPreview('archive')
+}
+function selectArchived(i){
+ const list=archiveEntry.commits
+ archiveList.innerHTML=list.map((r,k)=>B('<b>'+esc(r.t)+'</b><small>'+(r.branch?esc(r.branch)+'　·　':'')+r.id+'　'+esc(r.author)+'　'+r.date+'　'+r.files.length+' 个文件</small>','selectArchived('+k+')',i===k?'selected':'')).join('')
+ renderFiles(list[i],'没有文件变化')
+ packageFiles(archiveList,list,false,true)
+ paths.querySelectorAll('.path').forEach((btn,k)=>{
+ const pairs=list[i].diffs[k].filter(Array.isArray)
+ btn.lastElementChild.insertAdjacentHTML('beforebegin','<small><span class=green style="color:#008365">+'+pairs.filter(a=>a[1]!==null).length+'</span>　<span style="color:#bd4545">−'+pairs.filter(a=>a[0]!==null).length+'</span></small>')
+ })
+}
+</script>
+
+<script>
+const demoKey='GitBridge.prototype.demo.v1:'+location.pathname
+let demoWritable=true
+function demoError(text){
+ let node=document.getElementById('demoWarning')||document.createElement('div')
+ node.id='demoWarning';node.setAttribute('role','alert');node.textContent=text;document.body.append(node)
+}
+function saveDemo(){
+ if(!demoWritable)return
+ try{
+ const state={exportsLog,imports,serverTasks,serverModes,demoModes,projects,heads,p,b,desk,logs,packs,reviewed,received,jobs:[...mergeJobs]}
+ localStorage.setItem(demoKey,JSON.stringify(state,(key,value)=>key==='merge'?undefined:value))
+ document.getElementById('demoWarning')?.remove()
+ }catch{demoError('演示进度保存失败，请检查浏览器的本地存储权限和可用空间。')}
+}
+function loadDemo(){
+ try{
+ const raw=localStorage.getItem(demoKey)
+ if(!raw)return
+ const x=JSON.parse(raw),jobs=new Map(x.jobs);demoModes=x.demoModes||{};serverModes=x.serverModes||{};serverTasks=x.serverTasks||{};imports=x.imports||[];exportsLog=x.exportsLog||[]
+ if(!x.projects.every(v=>/^[\w.-]{1,20}$/.test(v))||x.heads.length!==x.projects.length||!x.projects[x.p]||!x.heads.every(i=>[0,1,2,3].includes(i)))throw Error()
+ for(const [key,j] of jobs){
+  if(!/^\d+\/[0-3](?:\/(?:ff|auto))?$/.test(key)||!['snapshot','active','done'].includes(j.phase)||!j.files?.length)throw Error()
+  j.drafts??={}
+  if(j.phase==='done'&&(!j.mode||j.mode==='conflict'))j.commit.merge=j
+  if(j.phase==='active'){j.seen=Object.keys(j.choices);j.checked=''}
+ }
+ ;({projects,heads,p,b,desk,logs,packs,reviewed,received}=x)
+ for(const [key,j] of jobs)mergeJobs.set(key,j)
+ const active=desk?[]:[...jobs].filter(([key,j])=>j.phase==='active'&&(!demoModes[key]||demoModes[key]==='conflict'))
+ const resume=active.find(([key])=>key.startsWith(p+'/'))||active[0]
+ if(resume){[p,b]=resume[0].split('/').map(Number);desk=false}
+ }catch{demoWritable=false;demoError('无法恢复演示进度。请检查浏览器存储或使用“重置演示数据”。')}
+}
+function askResetDemo(){
+ pop('重置演示数据？','将清除本原型中保存的合并进度、草稿、模拟提交、交接包、导入及导出历史、操作记录和新增项目，恢复初始示例。<br><br>保留所有界面的布局设置。不会修改本机 Git 仓库或启动 VS2026。','确认重置','resetDemoData()')
+}
+function resetDemoData(){
+ try{localStorage.removeItem(demoKey);demoWritable=false;location.reload()}
+ catch{modal.close();demoError('重置失败，浏览器不允许清除演示数据。')}
+}
+function recordDraft(i){
+ const j=job()
+ j.drafts[i]=resolution.value;j.focus=i;saveDemo()
+}
+loadDemo();render()
+</script><style>
+dialog .windowClose{position:absolute;right:12px;top:12px;z-index:8;width:34px;height:34px;padding:0;color:#435673;background:transparent;border:1px solid transparent;border-radius:6px}
+dialog .windowClose:hover{background:#c53242;color:#fff;filter:none}
+dialog .windowClose:focus-visible{outline:2px solid #286aea;outline-offset:1px}
+#modal>h3{padding-right:35px;overflow-wrap:anywhere}
+#modal .compare>.bar:first-child,#modal .mergePanel>.bar:first-child{padding-right:36px}
+#modal:has(.compare,.mergePanel) .windowClose{top:24px;right:16px}
+#diff .diffTitle{padding-right:62px}
+#diff .windowClose{top:18px;right:14px}
+@media(max-height:760px),(max-width:760px){#modal:has(.compare) .windowClose{top:14px;right:10px}#diff .windowClose{top:10px;right:10px}#diff .diffTitle{padding-right:52px}}
+</style>
+<script>
+function presentWindow(panel){
+ if(!panel.querySelector(':scope > .windowClose')){
+  const close=document.createElement('button')
+  close.type='button'
+  close.className='windowClose'
+  close.title='关闭窗口 (Esc)'
+  close.setAttribute('aria-label','关闭窗口')
+  close.innerHTML='<svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5l11 11m0-11-11 11"/></svg>'
+  close.onclick=()=>panel.close()
+  panel.append(close)
+ }
+ if(!panel.open)panel.showModal()
+ panel.scrollTop=0
+}
+</script></html>
+
+
+

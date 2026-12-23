@@ -1,0 +1,12 @@
+﻿case,median_bytes,max_bytes,median_build_ms,median_read_ms,median_transferred,result
+unconfirmed,33566823,33566824,13097,0,0,confirm-full
+request,705,705,16,11,705,control
+down-full,33566826,33566827,9434,0,0,comparison
+down,2048,2050,4198,7479,2048,x=received
+up-full,33567782,33567783,12952,0,0,comparison
+up,2159,2160,3842,7655,2159,x=received
+receipt,776,776,6,4,776,control
+idle1,0,0,1052,0,0,empty
+silent1,0,0,1299,0,0,empty
+idle2,0,0,1332,0,0,empty
+silent2,0,0,1264,0,0,empty
